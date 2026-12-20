@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "FieldLink-Card_rev-A")(type "KiCad")(uri "${KIPRJMOD}/lib/lib_fp/FieldLink-Card_rev-A.pretty")(options "")(descr "FieldLink-Card_rev-A project footprints (3D models in lib/3d_models)"))
+)
