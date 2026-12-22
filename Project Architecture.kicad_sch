@@ -46,7 +46,7 @@
 		)
 		(uuid "7348b9d3-7991-4198-bf5f-bbd481258b9f")
 	)
-	(text_box "MAIN FUNCTION"
+	(text_box "MCU AND USB"
 		(exclude_from_sim no)
 		(at 227.33 67.79 0)
 		(size 66.04 6.35)
@@ -120,7 +120,7 @@
 			)
 		)
 	)
-	(text "IC1 main IC\nfunction, key figures\ninterface to the host\n(to be drawn)"
+	(text "U1 STM32U585CIU6, Y1 32.768 kHz\nUSB 2.0 FS device, D1 RGB LED\nADC: radio current, VBUS"
 		(exclude_from_sim no)
 		(at 229.87 85.09 0)
 		(effects
@@ -148,7 +148,7 @@
 		)
 		(uuid "eb051ebf-b87b-4338-8f9e-cff4ba68d1e5")
 	)
-	(text_box "FRONT-END"
+	(text_box "RADIO"
 		(exclude_from_sim no)
 		(at 127 67.79 0)
 		(size 66.04 6.35)
@@ -222,7 +222,7 @@
 			)
 		)
 	)
-	(text "Input channels\nSignal conditioning\nInput filter per channel\n(to be drawn)"
+	(text "U2 LR2021, Y2 32 MHz TCXO\nmatching 868 MHz + 2.4 GHz\nU7 2.4 GHz antenna switch"
 		(exclude_from_sim no)
 		(at 129.54 85.09 0)
 		(effects
@@ -324,7 +324,7 @@
 			)
 		)
 	)
-	(text "Analog rail\nDigital rail\nRegulator to be defined\n(to be drawn)"
+	(text "U6 TPS25947: input protection\nU5 ADP7118: +3V3 MCU\nU3 LT3045: +3V3_RF radio\nRF_EN from the MCU"
 		(exclude_from_sim no)
 		(at 129.54 153.67 0)
 		(effects
@@ -426,7 +426,7 @@
 			)
 		)
 	)
-	(text "J?  input connectors\nJ?  host connector:\n      bus, supply, GND\n(to be drawn)"
+	(text "J1 USB-C plug, R10 Rd, U4 filter + ESD\nJ2 Tag-Connect SWD\nJ3/J4 MMCX antenna connectors"
 		(exclude_from_sim no)
 		(at 29.21 85.09 0)
 		(effects
@@ -528,7 +528,7 @@
 			)
 		)
 	)
-	(text "H1-H4  M3 mounting holes\nPads connected to GND\nNo fiducial on this revision"
+	(text "H1, H2  M2 mounting holes\nNot plated\nNo fiducial on this revision"
 		(exclude_from_sim no)
 		(at 29.21 153.67 0)
 		(effects
@@ -556,7 +556,7 @@
 		)
 		(uuid "786b3867-1576-4554-b763-48fb4f37d240")
 	)
-	(text_box "HOST INTERFACE"
+	(text_box "LAPTOP"
 		(exclude_from_sim no)
 		(at 327.66 67.79 0)
 		(size 66.04 6.35)
@@ -596,7 +596,7 @@
 		)
 		(uuid "779f403a-f3a8-42ea-be01-634a9609b238")
 	)
-	(text "Host MCU, through Connectors\nbus master, supplies the board"
+	(text "Framework laptop port\nUSB 2.0 + 5 V"
 		(exclude_from_sim no)
 		(at 330.2 85.09 0)
 		(effects
@@ -639,7 +639,7 @@
 		)
 		(uuid "0a5fe36f-ab78-4bca-ab4c-3c2b09edd322")
 	)
-	(text "Inputs"
+	(text "RF"
 		(exclude_from_sim no)
 		(at 109.855 92.71 0)
 		(effects
@@ -652,7 +652,7 @@
 		)
 		(uuid "dec59de7-e454-441b-865e-9fbc3020f72d")
 	)
-	(text "J?, channels 1 ... N"
+	(text "868 MHz, 2.4 GHz"
 		(exclude_from_sim no)
 		(at 109.855 95.88 0)
 		(effects
@@ -680,7 +680,7 @@
 		)
 		(uuid "b37b6d9f-763e-4bf6-bf2d-3051b27c91d1")
 	)
-	(text "N x input signal"
+	(text "SPI + control"
 		(exclude_from_sim no)
 		(at 210.185 92.71 0)
 		(effects
@@ -693,7 +693,7 @@
 		)
 		(uuid "660a74bb-f907-4229-afef-033ea96362fe")
 	)
-	(text "IN0 ... INn"
+	(text "SPI1, BUSY, DIO, NRESET"
 		(exclude_from_sim no)
 		(at 210.185 95.88 0)
 		(effects
@@ -734,7 +734,7 @@
 		)
 		(uuid "c54fa6c6-f78e-442a-aa7b-42d51ffef871")
 	)
-	(text "SPI"
+	(text "USB"
 		(exclude_from_sim no)
 		(at 310.515 99.06 0)
 		(effects
@@ -747,7 +747,7 @@
 		)
 		(uuid "233137f1-7dc3-4ea8-a675-c0c7485c78af")
 	)
-	(text "bus lines\nto be defined"
+	(text "D+/D-, VBUS"
 		(exclude_from_sim no)
 		(at 310.515 102.23 0)
 		(effects
@@ -776,7 +776,7 @@
 		)
 		(uuid "5c453617-5df9-4b3d-9078-93ddb01ecfae")
 	)
-	(text "AVDD, IOVDD"
+	(text "+3V3, +3V3_RF"
 		(exclude_from_sim no)
 		(at 262 125.98 0)
 		(effects
@@ -805,7 +805,7 @@
 		)
 		(uuid "6e9f7d3f-3104-4a45-bfb2-e4dd1da24f09")
 	)
-	(text "Supply from the host"
+	(text "VBUS 5 V from the laptop"
 		(exclude_from_sim no)
 		(at 276.86 176.53 0)
 		(effects
@@ -880,7 +880,7 @@
 		)
 		(uuid "04bd5939-7146-415a-bd8f-54abf01781ca")
 	)
-	(text "Analog signal"
+	(text "RF signal"
 		(exclude_from_sim no)
 		(at 40.64 211.455 0)
 		(effects
@@ -1037,7 +1037,7 @@
 		)
 		(uuid "1105b479-01ea-4c94-a00d-ab6041509fca")
 	)
-	(text "[6]  Power Supply - Analog Rails"
+	(text "[6]  Power Supply - 3.3 V Rails"
 		(exclude_from_sim no)
 		(at 190.5 211.455 0)
 		(effects

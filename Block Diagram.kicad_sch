@@ -34,7 +34,7 @@
 		)
 		(uuid "5ce41562-edb7-48c3-bec3-c51eda1ace85")
 	)
-	(text_box "SCHÉMA BLOC   ·   CHAÎNE PRINCIPALE   ·   PRÉLIMINAIRE"
+	(text_box "BLOCK DIAGRAM   ·   USB TO LONG-RANGE RADIO   ·   REV A"
 		(exclude_from_sim no)
 		(at 27.94 39.37 0)
 		(size 373.38 6.35)
@@ -59,7 +59,7 @@
 		)
 		(uuid "fee2aa74-f88d-4bef-9a4e-7f4d11553945")
 	)
-	(text "INPUTS"
+	(text "LAPTOP"
 		(exclude_from_sim no)
 		(at 30 55 0)
 		(effects
@@ -73,7 +73,7 @@
 		)
 		(uuid "01ae33ea-8e75-4a2f-8c2e-509b372bf7a2")
 	)
-	(text_box "J?  input connectors\nchannels 1 ... N"
+	(text_box "J1 USB-C plug\nUSB 2.0 FS + 5 V\nU4 filter + ESD"
 		(exclude_from_sim no)
 		(at 30 58 0)
 		(size 46 24)
@@ -110,7 +110,7 @@
 		)
 		(uuid "fc6b4a60-1c87-4934-8844-9de9814b042d")
 	)
-	(text "FRONT-END  (x N)"
+	(text "MCU"
 		(exclude_from_sim no)
 		(at 92 55 0)
 		(effects
@@ -124,7 +124,7 @@
 		)
 		(uuid "275261eb-1e51-4f66-a955-7c2c1e03300d")
 	)
-	(text_box "Signal conditioning\nto be defined"
+	(text_box "U1 STM32U585\nCortex-M33 160 MHz\nTrustZone, AES, PKA"
 		(exclude_from_sim no)
 		(at 92 58 0)
 		(size 52 24)
@@ -161,7 +161,7 @@
 		)
 		(uuid "e21bbfdb-2a73-4d2e-9ac8-6b0b8fbc03a9")
 	)
-	(text_box "RC input filter\nanti-aliasing, ESD"
+	(text_box "SPI1 + BUSY\nDIO7 to DIO11, NRESET"
 		(exclude_from_sim no)
 		(at 160 58 0)
 		(size 52 24)
@@ -198,7 +198,7 @@
 		)
 		(uuid "302402e5-1880-4846-8027-a6b1b424e160")
 	)
-	(text "IN0 ... INn"
+	(text "SPI"
 		(exclude_from_sim no)
 		(at 226 68.5 0)
 		(effects
@@ -211,7 +211,7 @@
 		)
 		(uuid "f2a95f11-823a-4fee-b7a0-ed6177d515b5")
 	)
-	(text "MAIN FUNCTION"
+	(text "RADIO"
 		(exclude_from_sim no)
 		(at 240 55 0)
 		(effects
@@ -225,7 +225,7 @@
 		)
 		(uuid "aeae0f48-cb66-454e-8e5d-d5c35651793a")
 	)
-	(text_box "IC1\nMAIN IC\n\nfunction\nkey figures\nto be defined"
+	(text_box "U2 LR2021\nLoRa, FSK, FLRC\n\nsub-GHz 863-870 MHz\n2.4 GHz\nY2 32 MHz TCXO"
 		(exclude_from_sim no)
 		(at 240 58 0)
 		(size 52 56)
@@ -275,7 +275,7 @@
 		)
 		(uuid "605bf093-3fe4-4897-8377-5a6f7c148eb3")
 	)
-	(text "SPI"
+	(text "RF"
 		(exclude_from_sim no)
 		(at 305 70.5 0)
 		(effects
@@ -289,7 +289,7 @@
 		)
 		(uuid "2553b1cd-dc37-4e7c-822e-be3e771c81d0")
 	)
-	(text "bus lines\nto be defined"
+	(text "868 MHz\n2.4 GHz"
 		(exclude_from_sim no)
 		(at 305 74 0)
 		(effects
@@ -302,7 +302,7 @@
 		)
 		(uuid "8d085b4d-6d28-4853-bdd2-8c32a05d17d6")
 	)
-	(text_box "Host MCU\n\nbus master\nsupply"
+	(text_box "ANTENNAS\n\nMMCX J3/J4\nANT2 + switch U7"
 		(exclude_from_sim no)
 		(at 318 58 0)
 		(size 44 30)
@@ -340,7 +340,7 @@
 		)
 		(uuid "60432249-b7f2-465c-9b08-3e400ff2727a")
 	)
-	(text "IOVDD"
+	(text "RX"
 		(exclude_from_sim no)
 		(at 296 105 0)
 		(effects
@@ -368,7 +368,7 @@
 		)
 		(uuid "2b858883-ca84-43ae-8d12-1753b4050320")
 	)
-	(text "Host supply"
+	(text "VBUS 5 V"
 		(exclude_from_sim no)
 		(at 31 139 0)
 		(effects
@@ -382,7 +382,7 @@
 		)
 		(uuid "2a6a0f7a-e651-4f31-ad8e-f8f5a518532e")
 	)
-	(text "voltage to be defined"
+	(text "from the laptop"
 		(exclude_from_sim no)
 		(at 31 143 0)
 		(effects
@@ -410,7 +410,7 @@
 		)
 		(uuid "2a73a1f1-55ef-4d35-8db6-e55fca0d315f")
 	)
-	(text_box "AVDD regulator\nlow-noise, to be defined"
+	(text_box "U6 TPS25947, U5 ADP7118\nU3 LT3045 (radio)"
 		(exclude_from_sim no)
 		(at 68 130 0)
 		(size 52 20)
@@ -448,7 +448,7 @@
 		)
 		(uuid "b41c97c1-e56c-466b-bea8-28e3bb3e66e3")
 	)
-	(text "AVDD"
+	(text "+3V3, +3V3_RF"
 		(exclude_from_sim no)
 		(at 200 138.5 0)
 		(effects
@@ -462,7 +462,7 @@
 		)
 		(uuid "884ec305-6094-4a4b-8b66-7898d0da4a75")
 	)
-	(text "IC1 analog supply, range to be defined"
+	(text "U6 protects the input. MCU on +3V3 (U5), radio on +3V3_RF (U3, RF_EN)"
 		(exclude_from_sim no)
 		(at 200 141.5 0)
 		(effects
@@ -500,7 +500,7 @@
 		)
 		(uuid "366e35a5-0196-44b2-b2a5-9d7a75c0a1c4")
 	)
-	(text_box "Schéma bloc préliminaire, dessiné avant le schéma. À redessiner à partir du vrai design : références, valeurs et gains tirés du schéma (README, DESIGN REVIEW)."
+	(text_box "Drawn from the schematic rev A (pages 4 to 7). The figures are design values, not measurements."
 		(exclude_from_sim no)
 		(at 30 182.88 0)
 		(size 120 14)
@@ -523,7 +523,7 @@
 		)
 		(uuid "b059308d-4925-4996-8663-c66eba40ae59")
 	)
-	(text_box "SPÉCIFICATIONS CIBLES"
+	(text_box "TARGET SPECIFICATIONS"
 		(exclude_from_sim no)
 		(at 318 176.53 0)
 		(size 82 6.35)
@@ -548,7 +548,7 @@
 		)
 		(uuid "92d97c01-6cd1-422a-87ca-6676cb87d8e5")
 	)
-	(text "Inputs:"
+	(text "Link:"
 		(exclude_from_sim no)
 		(at 320 190 0)
 		(effects
@@ -561,7 +561,7 @@
 		)
 		(uuid "d73b4a2b-ff0a-4350-b1fc-85a8653af462")
 	)
-	(text "to be defined"
+	(text "LoRa, FSK, FLRC: EU868 + 2.4 GHz"
 		(exclude_from_sim no)
 		(at 345 190 0)
 		(effects
@@ -574,7 +574,7 @@
 		)
 		(uuid "4679e620-832d-46a8-9ef3-f35a8b6cf342")
 	)
-	(text "Channels:"
+	(text "TX power:"
 		(exclude_from_sim no)
 		(at 320 196 0)
 		(effects
@@ -587,7 +587,7 @@
 		)
 		(uuid "39d662c5-938b-443c-842d-535196384d5d")
 	)
-	(text "to be defined"
+	(text "EU868: 14 dBm ERP max (limit)"
 		(exclude_from_sim no)
 		(at 345 196 0)
 		(effects
@@ -600,7 +600,7 @@
 		)
 		(uuid "80b419b3-a1c6-4f0f-b5d2-c6f3b0b4001f")
 	)
-	(text "Main IC:"
+	(text "Radio:"
 		(exclude_from_sim no)
 		(at 320 202 0)
 		(effects
@@ -613,7 +613,7 @@
 		)
 		(uuid "f06890d9-4e76-4933-85fe-0477bff96b08")
 	)
-	(text "to be defined"
+	(text "Semtech LR2021"
 		(exclude_from_sim no)
 		(at 345 202 0)
 		(effects
@@ -639,7 +639,7 @@
 		)
 		(uuid "a36e8f5d-b985-4c1b-b8fa-3f0afdef9f9d")
 	)
-	(text "SPI"
+	(text "USB 2.0 FS"
 		(exclude_from_sim no)
 		(at 345 208 0)
 		(effects
@@ -665,7 +665,7 @@
 		)
 		(uuid "d11006ae-653d-4516-ad4d-d6ace2464ae4")
 	)
-	(text "to be defined"
+	(text "5 V USB, ≈ 150 mA (estimate)"
 		(exclude_from_sim no)
 		(at 345 214 0)
 		(effects
@@ -678,7 +678,7 @@
 		)
 		(uuid "ec13a39a-e2f7-459b-a329-ead08dbc6dbc")
 	)
-	(text "Accuracy:"
+	(text "MCU:"
 		(exclude_from_sim no)
 		(at 320 220 0)
 		(effects
@@ -691,7 +691,7 @@
 		)
 		(uuid "0f3c63ba-1ac4-4578-ac1a-e98cc15427f5")
 	)
-	(text "to be defined"
+	(text "STM32U585CIU6"
 		(exclude_from_sim no)
 		(at 345 220 0)
 		(effects

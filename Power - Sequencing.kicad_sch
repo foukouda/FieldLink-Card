@@ -11,6 +11,34 @@
 		(company "${COMPANY}")
 	)
 	(lib_symbols)
+	(text "TPS25947, ADP7118, LT3045"
+		(exclude_from_sim no)
+		(at 265.43 254 0)
+		(effects
+			(font
+				(face "Arial")
+				(size 1.27 1.27)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+			(href "https://github.com/foukouda/FieldLink-Card#specifications")
+		)
+		(uuid "5b09145a-57a4-4c98-8003-dc0e7c45e601")
+	)
+	(text "STM32U585, LR2021 datasheets"
+		(exclude_from_sim no)
+		(at 265.43 256.54 0)
+		(effects
+			(font
+				(face "Arial")
+				(size 1.27 1.27)
+				(color 0 0 0 1)
+			)
+			(justify left bottom)
+			(href "https://github.com/foukouda/FieldLink-Card#specifications")
+		)
+		(uuid "2a884dbe-88e9-4b07-97b8-4028d81d569e")
+	)
 	(text_box "[${#}] ${TITLE}"
 		(exclude_from_sim no)
 		(at 161.29 20.32 0)
@@ -47,7 +75,7 @@
 		)
 		(uuid "ad848d82-f18b-4071-837d-5978b0599b74")
 	)
-	(text_box "SÉQUENCE DE DÉMARRAGE   ·   RAILS ET DÉLAI AVANT LA PREMIÈRE CONVERSION"
+	(text_box "POWER-UP SEQUENCE   ·   RAILS, RESET AND RADIO START"
 		(exclude_from_sim no)
 		(at 45.72 39.37 0)
 		(size 220.98 6.35)
@@ -72,17 +100,17 @@
 		)
 		(uuid "4ee96de2-d6d9-4685-9ef8-62772da5a2af")
 	)
-	(text "À DESSINER"
+	(text "POWER-UP ORDER  (design values from the datasheets, to measure on the real board)\n\n1   The laptop gives VBUS 5 V on J1 (page 7). Only C22 + C25 = 2.3 µF are directly on VBUS.\n2   U6 TPS25947 turns on when VBUS is between 3.94 V and 6.15 V, with a slow ramp (0.6 V/ms):\n      C27 + C1 + C2 + C21 charge with about 12 mA.\n3   U5 ADP7118 (EN tied to IN) gives +3V3 to U1 with a soft start of 5.6 ms (C28): about 13 mA more.\n      U3 LT3045 stays off: RF_EN low (R2 100 kΩ).\n4   U1 leaves its brown-out reset (BOR) and starts from flash (BOOT0 low, R8). RADIO_NRESET low (R11).\n5   U1 starts the USB device (D+ pull-up inside U1): the laptop enumerates the card (≤ 100 mA).\n6   After SET_CONFIGURATION (bMaxPower 250 mA): U1 sets RF_EN = 1 (PH0).\n7   +3V3_RF rises with fast start-up (R5/R6 on PGFB): 3.02 V in ≈ 10 ms. LDO_PG goes high.\n      Then the last 9 % come with τ = R4 × C3 = 156 ms.\n8   U1 waits for LDO_PG = 1, then releases RADIO_NRESET, waits for RADIO_BUSY = 0 and configures U2:\n      SetTcxoMode first (Y2, 1.8 V), then the DIO functions (DIO5 = antenna switch U7).\n\nUSB SUSPEND AND POWER-DOWN\n   Suspend: U1 drives the radio lines low, then RF_EN = 0. Card ≈ 0.7 mA (U6 0.43 mA, D+ pull-up 0.2 mA) < 2.5 mA.\n   VBUS off or too high: U6 opens, U1 BOR resets U1. Firmware rule: no radio transmission when LDO_PG = 0."
 		(exclude_from_sim no)
-		(at 156.21 142.24 0)
+		(at 53.34 55.88 0)
 		(effects
 			(font
 				(face "Arial")
-				(size 4 4)
-				(thickness 0.8)
-				(bold yes)
-				(color 200 200 200 1)
+				(size 2 2)
+				(thickness 0.3)
+				(color 0 0 0 1)
 			)
+			(justify left top)
 		)
 		(uuid "280a7696-3a60-4558-8bf3-a2f395a8a708")
 	)
@@ -111,7 +139,7 @@
 		)
 		(uuid "1b6959ed-9b8f-4ad4-8ff7-73076ef58482")
 	)
-	(text_box "Ordre de montée des rails (page 6), temps d'établissement et délai minimal avant la mise en service de IC1. À remplir quand l'alimentation est dessinée (simulations LTspice)."
+	(text_box "Two rails (page 6): +3V3 from U5 for U1, always on; +3V3_RF from U3 for the radio U2, switched by U1 (RF_EN). The order is set by the firmware of U1 (RF_EN, LDO_PG, radio reset and BUSY)."
 		(exclude_from_sim no)
 		(at 270.51 45.72 0)
 		(size 102.87 7.5)
@@ -159,7 +187,7 @@
 		)
 		(uuid "4d0966bf-16bd-438b-bda2-cdc02865f132")
 	)
-	(text_box "• Rails d'abord, puis reset et configuration de IC1 par l'hôte.\n• Vérifier les contraintes de séquencement de la fiche technique."
+	(text_box "• LDO_PG (U3 PG, R7 pull-up) is read by U1 on PB13 before the radio starts.\n• The LR2021 works from 1.8 V and gives +22 dBm from 2.2 V (datasheet Fig. 1-7): the slow last 9 % of +3V3 is not a problem.\n• To check on the real board: VBUS inrush, +3V3 rise time, NRESET to BUSY delay."
 		(exclude_from_sim no)
 		(at 270.51 60.84 0)
 		(size 102.87 7.5)
@@ -207,7 +235,7 @@
 		)
 		(uuid "1507f30c-9df4-4421-9cf1-dd88afac58a2")
 	)
-	(text_box "Simulations LTspice prévues dans Simulation/LTspice (démarrage, ondulation, PSRR, filtres d'entrée)."
+	(text_box "Planned in Simulation/LTspice: VBUS hot plug with U6 (dVdt) and C25, LT3045 start-up with CSET and PGFB, radio transmission load step (≈ 120 mA) on +3V3_RF, USB suspend current."
 		(exclude_from_sim no)
 		(at 270.51 75.96 0)
 		(size 102.87 7.5)
@@ -244,19 +272,5 @@
 			(justify left bottom)
 		)
 		(uuid "178e59e0-63b2-4c81-8c78-2d9914b469f0")
-	)
-	(text "IC1 datasheet"
-		(exclude_from_sim no)
-		(at 265.43 254 0)
-		(effects
-			(font
-				(face "Arial")
-				(size 1.27 1.27)
-				(color 0 0 0 1)
-			)
-			(justify left bottom)
-			(href "https://github.com/foukouda/FieldLink-Card#specifications")
-		)
-		(uuid "aa3036a0-fc72-4320-9318-9958c3c2086e")
 	)
 )

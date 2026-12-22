@@ -1,6 +1,6 @@
 (version 1)
 # JLCPCB custom DRC rules for KiCad 10
-# Target: JLCPCB standard 4-layer, 1 oz outer / 0.5 oz inner, FR-4 1.6 mm (JLC04161H-7628)
+# Target: JLCPCB standard 4-layer, 1 oz outer / 0.5 oz inner, FR-4 0.8 mm (JLC04081H-3313)
 # Source: https://jlcpcb.com/capabilities/pcb-capabilities
 # Values are JLCPCB minimums (no extra cost); keep margin where the layout allows it.
 
@@ -107,3 +107,14 @@
 (rule "Shielding frame covers the analog front-end"
 	(condition "A.Reference == 'H5' || B.Reference == 'H5'")
 	(constraint courtyard_clearance (min -30mm)))
+
+# ----------------------------------- FieldLink exceptions --------------------------------------
+# J1 Molex 105444 straddle plug: 0.5 mm pitch, pads 0.38 mm (gap 0.12 mm) and pads at the tab edge,
+# as the footprint and the Framework expansion card template place them.
+(rule "FieldLink J1 plug pitch"
+	(condition "A.Parent == 'J1' && B.Parent == 'J1'")
+	(constraint clearance (min 0.1mm)))
+
+(rule "FieldLink J1 at the tab edge"
+	(condition "A.Parent == 'J1'")
+	(constraint edge_clearance (min 0.1mm)))
