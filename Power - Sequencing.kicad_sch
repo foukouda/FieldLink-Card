@@ -100,7 +100,7 @@
 		)
 		(uuid "4ee96de2-d6d9-4685-9ef8-62772da5a2af")
 	)
-	(text "POWER-UP ORDER  (design values from the datasheets, to measure on the real board)\n\n1   The laptop gives VBUS 5 V on J1 (page 7). Only C22 + C25 = 2.3 µF are directly on VBUS.\n2   U6 TPS25947 turns on when VBUS is between 3.94 V and 6.15 V, with a slow ramp (0.6 V/ms):\n      C27 + C1 + C2 + C21 charge with about 12 mA.\n3   U5 ADP7118 (EN tied to IN) gives +3V3 to U1 with a soft start of 5.6 ms (C28): about 13 mA more.\n      U3 LT3045 stays off: RF_EN low (R2 100 kΩ).\n4   U1 leaves its brown-out reset (BOR) and starts from flash (BOOT0 low, R8). RADIO_NRESET low (R11).\n5   U1 starts the USB device (D+ pull-up inside U1): the laptop enumerates the card (≤ 100 mA).\n6   After SET_CONFIGURATION (bMaxPower 250 mA): U1 sets RF_EN = 1 (PH0).\n7   +3V3_RF rises with fast start-up (R5/R6 on PGFB): 3.02 V in ≈ 10 ms. LDO_PG goes high.\n      Then the last 9 % come with τ = R4 × C3 = 156 ms.\n8   U1 waits for LDO_PG = 1, then releases RADIO_NRESET, waits for RADIO_BUSY = 0 and configures U2:\n      SetTcxoMode first (Y2, 1.8 V), then the DIO functions (DIO5 = antenna switch U7).\n\nUSB SUSPEND AND POWER-DOWN\n   Suspend: U1 drives the radio lines low, then RF_EN = 0. Card ≈ 0.7 mA (U6 0.43 mA, D+ pull-up 0.2 mA) < 2.5 mA.\n   VBUS off or too high: U6 opens, U1 BOR resets U1. Firmware rule: no radio transmission when LDO_PG = 0."
+	(text "POWER-UP ORDER  (design values from the datasheets, to measure on the real board)\n\n1   The laptop gives VBUS 5 V on J1 (page 7). Only C22 + C25 = 2.3 µF are directly on VBUS.\n2   U6 TPS25947 turns on when VBUS is between 3.94 V and 6.15 V, with a slow ramp (0.6 V/ms):\n      C27 + C1 + C2 + C21 charge with about 12 mA.\n3   U5 ADP7118 (EN tied to IN) gives +3V3 to U1 with a soft start of 5.6 ms (C28): about 13 mA more.\n      U3 LT3045 stays off: RF_EN low (R2 100 kΩ).\n4   U1 leaves its brown-out reset (BOR) and starts from flash (BOOT0 low, R8). RADIO_NRESET low (R11).\n5   U1 starts the USB device (D+ pull-up inside U1): the laptop enumerates the card (≤ 100 mA).\n6   After SET_CONFIGURATION (bMaxPower 250 mA): U1 sets RF_EN = 1 (PH0).\n7   +3V3_RF rises with fast start-up (R5/R6 on PGFB): 2.90 V in ≈ 10 ms. LDO_PG goes high.\n      Then the last 13 % come with τ = R4 × C3 = 156 ms.\n8   U1 waits for LDO_PG = 1, then releases RADIO_NRESET, waits for RADIO_BUSY = 0 and configures U2:\n      SetTcxoMode first (Y2, 1.8 V), then the DIO functions (DIO5 = antenna switch U7).\n\nUSB SUSPEND AND POWER-DOWN\n   Suspend: U1 drives the radio lines low, then RF_EN = 0. Card ≈ 0.7 mA (U6 0.43 mA, D+ pull-up 0.2 mA) < 2.5 mA.\n   VBUS off or too high: U6 opens, U1 BOR resets U1. Firmware rule: no radio transmission when LDO_PG = 0."
 		(exclude_from_sim no)
 		(at 53.34 55.88 0)
 		(effects
@@ -187,7 +187,7 @@
 		)
 		(uuid "4d0966bf-16bd-438b-bda2-cdc02865f132")
 	)
-	(text_box "• LDO_PG (U3 PG, R7 pull-up) is read by U1 on PB13 before the radio starts.\n• The LR2021 works from 1.8 V and gives +22 dBm from 2.2 V (datasheet Fig. 1-7): the slow last 9 % of +3V3 is not a problem.\n• To check on the real board: VBUS inrush, +3V3 rise time, NRESET to BUSY delay."
+	(text_box "• LDO_PG (U3 PG, R7 pull-up) is read by U1 on PB13 before the radio starts.\n• The LR2021 works from 1.8 V and gives +22 dBm from 2.2 V (datasheet Fig. 1-7): the slow last 13 % of +3V3 is not a problem.\n• To check on the real board: VBUS inrush, +3V3 rise time, NRESET to BUSY delay."
 		(exclude_from_sim no)
 		(at 270.51 60.84 0)
 		(size 102.87 7.5)

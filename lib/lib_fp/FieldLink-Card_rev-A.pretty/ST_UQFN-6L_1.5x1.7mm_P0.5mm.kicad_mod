@@ -265,7 +265,7 @@
 		(roundrect_rratio 0.25)
 	)
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/ST_UQFN-6L_1.5x1.7mm_P0.5mm.step"
+	(model "${KIPRJMOD}/lib/3d_models/ST_UQFN-6L_1.5x1.7mm_simplified.step"
 		(offset
 			(xyz 0 0 0)
 		)

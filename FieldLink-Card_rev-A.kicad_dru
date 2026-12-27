@@ -1,6 +1,6 @@
 (version 1)
 # JLCPCB custom DRC rules for KiCad 10
-# Target: JLCPCB standard 4-layer, 1 oz outer / 0.5 oz inner, FR-4 0.8 mm (JLC04081H-3313)
+# Target: JLCPCB standard 6-layer, 1 oz outer / 0.5 oz inner, FR-4 0.8 mm (JLC06081H-2116), vias filled and capped
 # Source: https://jlcpcb.com/capabilities/pcb-capabilities
 # Values are JLCPCB minimums (no extra cost); keep margin where the layout allows it.
 
@@ -118,3 +118,34 @@
 (rule "FieldLink J1 at the tab edge"
 	(condition "A.Parent == 'J1'")
 	(constraint edge_clearance (min 0.1mm)))
+
+# ----------------------------------- Controlled impedance --------------------------------------
+# JLCPCB impedance calculator, stack JLC06081H-2116, 23/12/2026:
+#   50 ohm on L1 over L2: 7.14 mil = 0.181 mm      50 ohm on L3 between L2 and L4: 5.17 mil = 0.131 mm
+#   90 ohm pair on L1 over L2 (same on L6 over L5): 6.19 mil wide, 6 mil gap = 0.157 / 0.152 mm
+(rule "RF 50 ohm on L1"
+	(layer "F.Cu")
+	(condition "A.NetClass == 'RF_50R'")
+	(constraint track_width (min 0.17mm) (opt 0.181mm) (max 0.2mm)))
+
+(rule "RF 50 ohm on L3"
+	(layer "In2.Cu")
+	(condition "A.NetClass == 'RF_50R'")
+	(constraint track_width (min 0.12mm) (opt 0.131mm) (max 0.14mm)))
+
+(rule "RF 50 ohm track to GND pour"
+	(condition "A.NetClass == 'RF_50R' && A.Type == 'Track' && B.Type == 'Zone'")
+	(constraint clearance (min 0.3mm)))
+
+(rule "USB 90 ohm pair"
+	(layer outer)
+	(condition "A.NetClass == 'USB_90R'")
+	(constraint track_width (min 0.12mm) (opt 0.157mm) (max 0.17mm))
+	(constraint diff_pair_gap (min 0.127mm) (opt 0.152mm) (max 0.3mm)))
+
+# ----------------------------------- Small vias under the QFNs -----------------------------------
+# JLCPCB capabilities page read on 23/12/2026: "Via Hole-to-Hole Spacing: 0.2mm" (0.45 mm is for pad holes only).
+# 0.2 mm holes with a pad below 0.45 mm are a paid option at JLCPCB.
+(rule "JLC via hole to via hole"
+	(condition "A.Type == 'Via' && B.Type == 'Via'")
+	(constraint hole_to_hole (min 0.2mm)))

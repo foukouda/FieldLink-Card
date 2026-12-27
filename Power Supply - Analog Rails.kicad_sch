@@ -552,6 +552,218 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "FieldLink-Card_rev-A:C_Kelvin4"
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "C"
+				(at 0.635 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "C_Kelvin4"
+				(at 0.635 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" ""
+				(at 0.9652 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Capacitor on a 4-pad Kelvin land: 1 and 4 = plus plate, 2 and 3 = minus plate"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cap capacitor"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "C_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "C_Kelvin4_0_1"
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy 2.032 0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 -0.762) (xy 2.032 -0.762)
+					)
+					(stroke
+						(width 0.508)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -2.032 0.762) (xy -2.54 0.762) (xy -2.54 -1.27)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.032 -0.762) (xy 2.54 -0.762) (xy 2.54 -1.27)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "C_Kelvin4_1_1"
+				(pin passive line
+					(at 0 3.81 270)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.794)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 -3.81 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -2.54 -3.81 90)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "FieldLink-Card_rev-A:GND"
 			(power global)
 			(pin_numbers
@@ -2192,7 +2404,7 @@
 		)
 		(uuid "25cddb8f-2622-4e88-bc6e-837b0a10e1ba")
 	)
-	(text_box "• U3 LT3045EDD: 0.8 µVrms, PSRR 76 dB at 1 MHz, IN up to 20 V (absolute max ±22 V) (datasheet Rev B p.1-2). TPS7A20 rejected: 7 µVrms, PSRR 40 dB at 1 MHz, IN absolute max 6.5 V.\n• R4 RSET 33.2 kΩ 0.1 % thin film: VOUT = 100 µA × RSET. ISET is ±1 %, the resistor adds only 0.1 %.\n• C3 CSET 4.7 µF: lower noise and higher PSRR (value of the datasheet curves).\n• R5/R6 on PGFB: power good at 91 % and fast start-up. Start-up ≈ 10 ms instead of 550 ms with CSET 4.7 µF (datasheet, start-up time). After PG, the last 9 % come with τ = R4 × C3 = 156 ms: wait for LDO_PG, then 50 ms.\n• R3 ILIM 499 Ω: current limit 300 mA. The ILIM pin also gives IOUT / 500: 1 mV for each mA on R3. R18 10 kΩ sends it to the MCU ADC (RF_ISENSE, PB0): transmit current, antenna fault, self-test.\n• EN/UV = RF_EN (PH0), R2 100 kΩ to GND: U3 is off while U1 is in reset or in the ST loader. ON above 1.24 V, so the 3.3 V GPIO is enough.\n• C1 10 µF 16 V at IN (4.7 µF minimum). C4 22 µF X7R 0805: OUT needs ≥ 10 µF with ESR < 20 mΩ; 22 µF because X7R loses capacitance at 3.3 V."
+	(text_box "• U3 LT3045EDD: 0.8 µVrms, PSRR 76 dB at 1 MHz, IN up to 20 V (absolute max ±22 V) (datasheet Rev B p.1-2). TPS7A20 rejected: 7 µVrms, PSRR 40 dB at 1 MHz, IN absolute max 6.5 V.\n• R4 RSET 33.2 kΩ 0.1 % thin film: VOUT = 100 µA × RSET. ISET is ±1 %, the resistor adds only 0.1 %.\n• C3 CSET 4.7 µF: lower noise and higher PSRR (value of the datasheet curves).\n• R5/R6 on PGFB: power good at 87 % and fast start-up. Start-up ≈ 10 ms instead of 550 ms with CSET 4.7 µF (datasheet, start-up time). After PG, the last 13 % come with τ = R4 × C3 = 156 ms: wait for LDO_PG, then 50 ms.\n• R3 ILIM 750 Ω: current limit 200 mA (178 mA min; the radio needs about 120 mA), less heat in a short circuit. The ILIM pin also gives IOUT / 500: 1.5 mV for each mA on R3. R18 10 kΩ sends it to the MCU ADC (RF_ISENSE, PB0): transmit current, antenna fault, self-test.\n• EN/UV = RF_EN (PH0), R2 100 kΩ to GND: U3 is off while U1 is in reset or in the ST loader. ON above 1.24 V, so the 3.3 V GPIO is enough.\n• C1 10 µF 16 V at IN (4.7 µF minimum). C4 22 µF X7R 0805: OUT needs ≥ 10 µF with ESR < 20 mΩ; 22 µF because X7R loses capacitance at 3.3 V."
 		(exclude_from_sim no)
 		(at 270.51 100.84 0)
 		(size 102.87 28.46)
@@ -2288,7 +2500,7 @@
 		)
 		(uuid "a9ac3247-52ff-4503-876a-e61c3b001620")
 	)
-	(text_box "• U6 near the plug J1. C25 at U6 IN, C27 at U6 OUT, short GND. R14-R17 and C26 at their pins.\n• Solder the U3 exposed pad to GND with the thermal vias of the footprint. Copper under U3 on all layers.\n• Kelvin: connect OUTS directly to C4. Connect the GND of C3, R4 and C4 together.\n• Put R3 near the U3 GND pin (Kelvin, datasheet pin ILIM). R18 at R3, C23 at the MCU pin.\n• Put C1 at U3 IN, C4/C5 at U3 OUT, C21 at U5 IN, C19/C20 at U5 OUT, C28 at U5 SS. Put C6/C7 at the LR2021 supply pins.\n• C1 and C4 are 0805, 1.45 mm high max: bottom side only (1.55 mm free under the board, 1.45 mm under the lid).\n• Keep U3, U5, U6, FB1 and the USB lines away from the antennas and the RF matching."
+	(text_box "• U6 near the plug J1. C25 at U6 IN, C27 at U6 OUT, short GND. R14-R17 and C26 at their pins.\n• Solder the U3 exposed pad to GND with the thermal vias of the footprint. Copper under U3 on all layers.\n• Kelvin: C4 has 4 pads. OUTS goes only to pad 4. SET_GND (C3, R4) goes only to pad 3. The terminals of C4 make the connection.\n• Put R3 near the U3 GND pin (Kelvin, datasheet pin ILIM). R18 at R3, C23 at the MCU pin.\n• Put C1 at U3 IN, C4/C5 at U3 OUT, C21 at U5 IN, C19/C20 at U5 OUT, C28 at U5 SS. Put C6/C7 at the LR2021 supply pins.\n• C1 and C4 are 0805, 1.45 mm high max: bottom side only (1.55 mm free under the board, 1.45 mm under the lid).\n• Keep U3, U5, U6, FB1 and the USB lines away from the antennas and the RF matching."
 		(exclude_from_sim no)
 		(at 270.51 166.61 0)
 		(size 102.87 17.81)
@@ -2336,7 +2548,7 @@
 		)
 		(uuid "3d2d5149-35c4-4f09-9cc0-56ceb5fe7a9f")
 	)
-	(text_box "Input protection U6 (thresholds 1.20 V rising, 1.09 V falling; RT = R14 + R15 + R16 = 1004 kΩ)\n   OVLO = 1.20 V × RT / R16 = 1.20 × 1004 / 196 = 6.15 V      back on = 1.09 × 1004 / 196 = 5.58 V\n   UVLO = 1.20 V × RT / (R15 + R16) = 1.20 × 1004 / 306 = 3.94 V      off = 1.09 × 1004 / 306 = 3.58 V\n   EN/UVLO pin at VBUS 20 V = 20 × 306 / 1004 = 6.1 V; absolute max 6.5 V at VBUS 21.3 V (R14 ≥ 350 kΩ, TI §6.3 note 2)\n   Slew rate = 2000 / C26 [pF] = 2000 / 3300 = 0.6 V/ms → 0.6 × 19.4 µF (C27 + C1 + C21) ≈ 12 mA\n   U5 soft start = 0.38 ms + 0.6 V × C28 / 1.15 µA = 5.6 ms → 21.6 µF (+3V3) × 3.3 V / 5.6 ms ≈ 13 mA. Inrush ≈ 25 mA\nOutput\n   VOUT(U3) = 100 µA × R4 = 100 µA × 33.2 kΩ = 3.32 V (±1 %)      VOUT(U5) = 3.3 V\n   VPG = 0.3 V × (1 + R5/R6) = 0.3 × (1 + 453 kΩ / 49.9 kΩ) = 3.02 V (91 %)\n   ILIM = 150 mA·kΩ / R3 = 150 / 0.499 kΩ = 300 mA      RF_ISENSE = IOUT / 500 × R3 ≈ 1 mV/mA\n\nBudget (estimate, to confirm on the board)\n   U3: LR2021 TX +22 dBm ≈ 120 mA (datasheet Fig. 1-5), less at 14 dBm (EU868)\n   U3 loss = (5.25 − 3.32) V × 120 mA ≈ 0.23 W, ΔT ≈ 0.23 W × 90 °C/W ≈ 21 °C\n   (90 °C/W: DFN on this small 4-layer board, not the 34 °C/W of the datasheet board)\n   U5: MCU, LED ≈ 30 mA → (5.25 − 3.3) V × 30 mA ≈ 0.06 W\n   USB total ≈ 150 mA → bMaxPower 250 mA\n   Suspend: U6 0.43 mA (0.61 max) + U5 0.05 mA + U1 Stop 2 (≈ 10 µA) + D+ pull-up 0.2 mA ≈ 0.7 mA < 2.5 mA\n   Dropout: 4.75 V (USB minimum) − 0.1 V (U6, FB1) − 3.32 V = 1.3 V > 260 mV (U3)"
+	(text_box "Input protection U6 (thresholds 1.20 V rising, 1.09 V falling; RT = R14 + R15 + R16 = 1004 kΩ)\n   OVLO = 1.20 V × RT / R16 = 1.20 × 1004 / 196 = 6.15 V      back on = 1.09 × 1004 / 196 = 5.58 V\n   UVLO = 1.20 V × RT / (R15 + R16) = 1.20 × 1004 / 306 = 3.94 V      off = 1.09 × 1004 / 306 = 3.58 V\n   EN/UVLO pin at VBUS 20 V = 20 × 306 / 1004 = 6.1 V; absolute max 6.5 V at VBUS 21.3 V (R14 ≥ 350 kΩ, TI §6.3 note 2)\n   Slew rate = 2000 / C26 [pF] = 2000 / 3300 = 0.6 V/ms → 0.6 × 19.4 µF (C27 + C1 + C21) ≈ 12 mA\n   U5 soft start = 0.38 ms + 0.6 V × C28 / 1.15 µA = 5.6 ms → 21.6 µF (+3V3) × 3.3 V / 5.6 ms ≈ 13 mA. Inrush ≈ 25 mA\nOutput\n   VOUT(U3) = 100 µA × R4 = 100 µA × 33.2 kΩ = 3.32 V (±1 %)      VOUT(U5) = 3.3 V\n   VPG = 0.3 V × (1 + R5/R6) = 0.3 × (1 + 432 kΩ / 49.9 kΩ) = 2.90 V (87 %)\n   ILIM = 150 mA·kΩ / R3 = 150 / 0.750 kΩ = 200 mA      RF_ISENSE = IOUT / 500 × R3 ≈ 1.5 mV/mA\n\nBudget (estimate, to confirm on the board)\n   U3: LR2021 TX +22 dBm ≈ 120 mA (datasheet Fig. 1-5), less at 14 dBm (EU868)\n   U3 loss = (5.25 − 3.32) V × 120 mA ≈ 0.23 W, ΔT ≈ 0.23 W × 90 °C/W ≈ 21 °C\n   (90 °C/W: DFN on this small 6-layer board, not the 34 °C/W of the datasheet board)\n   U5: MCU, LED ≈ 30 mA → (5.25 − 3.3) V × 30 mA ≈ 0.06 W\n   USB total ≈ 150 mA → bMaxPower 250 mA\n   Suspend: U6 0.43 mA (0.61 max) + U5 0.05 mA + U1 Stop 2 (≈ 10 µA) + D+ pull-up 0.2 mA ≈ 0.7 mA < 2.5 mA\n   Dropout: 4.75 V (USB minimum) − 0.1 V (U6, FB1) − 3.32 V = 1.3 V > 260 mV (U3)"
 		(exclude_from_sim no)
 		(at 270.51 192.04 0)
 		(size 102.87 43.37)
@@ -2445,7 +2657,7 @@
 		)
 		(uuid "c6362749-07cc-438a-b5d0-c58b0bde2683")
 	)
-	(text_box "SMD test pads Ø1.5 mm (TestPoint_Pad_D1.5mm), top side, not in the BOM. One pad for each rail and GND."
+	(text_box "SMD test pads Ø0.8 mm (TestPoint_Pad_D0.8mm), top side, not in the BOM. One pad for each rail and GND."
 		(exclude_from_sim no)
 		(at 45.72 249.35 0)
 		(size 172.72 35.65)
@@ -3313,6 +3525,116 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 132.08 114.3) (xy 132.08 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f5217d27-b50a-4a46-8976-84ded524d6f3")
+	)
+	(wire
+		(pts
+			(xy 142.24 114.3) (xy 142.24 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8fdc71e7-9e12-40df-aee7-a8a75ea4a8ac")
+	)
+	(wire
+		(pts
+			(xy 132.08 116.84) (xy 142.24 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d32d1eb9-4ee4-4569-bf3f-d4d02bce4bf0")
+	)
+	(label "SET_GND"
+		(at 133.35 116.84 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "289a88f5-9f8e-4276-82f9-ad09f99bf08f")
+	)
+	(label "OUTS"
+		(at 177.8 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f430fa70-da13-436a-b9c5-ab00d5edb046")
+	)
+	(wire
+		(pts
+			(xy 198.12 101.6) (xy 198.12 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e19bfed5-df9a-42dd-a12a-864b0590ae28")
+	)
+	(wire
+		(pts
+			(xy 198.12 102.87) (xy 193.04 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c76f53e-b7fc-457e-9fe5-3d2f4f1f5122")
+	)
+	(wire
+		(pts
+			(xy 203.2 101.6) (xy 203.2 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8477e3a-5e84-4276-acf5-ba207bfee89f")
+	)
+	(wire
+		(pts
+			(xy 203.2 102.87) (xy 210.82 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04ac1471-264d-4d35-8dc2-6e72eaa37497")
+	)
+	(label "OUTS"
+		(at 193.04 102.87 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "975fe72e-3e41-4013-91d0-0994f283033b")
+	)
+	(label "SET_GND"
+		(at 210.82 102.87 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d525a22e-45a1-450d-b91a-48bbc458cbff")
 	)
 	(wire
 		(pts
@@ -5602,7 +5924,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "499"
+		(property "Value" "750"
 			(at 124.46 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5635,7 +5957,7 @@
 				)
 			)
 		)
-		(property "Description" "499 ohm 1 % 0402, ILIM = 300 mA"
+		(property "Description" "750 ohm 1 % 0402, ILIM = 200 mA"
 			(at 121.92 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -5657,7 +5979,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0402FR-07499RL"
+		(property "Manufacturer_Part_Number" "RC0402FR-07750RL"
 			(at 121.92 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -5668,7 +5990,7 @@
 				)
 			)
 		)
-		(property "Supplier Part Number" "C137970"
+		(property "Supplier Part Number" "C137936"
 			(at 121.92 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -5908,85 +6230,6 @@
 		)
 	)
 	(symbol
-		(lib_id "FieldLink-Card_rev-A:GND")
-		(at 132.08 114.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "001b7ac2-4568-41a2-adf3-6a641d83e8c5")
-		(property "Reference" "#PWR0614"
-			(at 134.62 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 132.08 118.11 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 132.08 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 132.08 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 132.08 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "9b304a16-12e5-409f-adb7-4287ff8f8351")
-		)
-		(instances
-			(project "FieldLink-Card_rev-A"
-				(path "/8f7323a2-cd6a-4eae-b718-676dffcb6ec2/397927d1-b530-4fc4-8c45-69626f01402d/5c705ac4-7216-412a-a4e4-fff98ed55c72"
-					(reference "#PWR0614")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "FieldLink-Card_rev-A:R")
 		(at 142.24 110.49 0)
 		(unit 1)
@@ -6095,85 +6338,6 @@
 			(project "FieldLink-Card_rev-A"
 				(path "/8f7323a2-cd6a-4eae-b718-676dffcb6ec2/397927d1-b530-4fc4-8c45-69626f01402d/5c705ac4-7216-412a-a4e4-fff98ed55c72"
 					(reference "R4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "FieldLink-Card_rev-A:GND")
-		(at 142.24 114.3 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "f53660c0-39a2-4630-a64d-017ee3f07210")
-		(property "Reference" "#PWR0615"
-			(at 144.78 113.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
-			(at 142.24 118.11 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" ""
-			(at 142.24 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 142.24 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 142.24 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "448a3ea6-983f-483a-a137-0a0b171e64a4")
-		)
-		(instances
-			(project "FieldLink-Card_rev-A"
-				(path "/8f7323a2-cd6a-4eae-b718-676dffcb6ec2/397927d1-b530-4fc4-8c45-69626f01402d/5c705ac4-7216-412a-a4e4-fff98ed55c72"
-					(reference "#PWR0615")
 					(unit 1)
 				)
 			)
@@ -6296,23 +6460,13 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 101.6) (xy 180.34 101.6)
+			(xy 175.26 101.6) (xy 177.8 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "d971bd78-d77b-4293-b03f-2c703fdefa39")
-	)
-	(wire
-		(pts
-			(xy 180.34 101.6) (xy 180.34 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ba9e9f7a-d6a2-48bf-a77a-3010dd0c692e")
 	)
 	(wire
 		(pts
@@ -6323,12 +6477,6 @@
 			(type default)
 		)
 		(uuid "ee474bf6-bea3-4e02-9a93-0f8316f7ff05")
-	)
-	(junction
-		(at 180.34 99.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b12b0c27-63ba-4d90-8a9b-b79de6be4d1a")
 	)
 	(symbol
 		(lib_id "FieldLink-Card_rev-A:R")
@@ -6352,7 +6500,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "453k"
+		(property "Value" "432k"
 			(at 190.5 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6385,7 +6533,7 @@
 				)
 			)
 		)
-		(property "Description" "453 kohm 1 % 0402, PGFB"
+		(property "Description" "432 kohm 1 % 0402, PGFB"
 			(at 187.96 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -6407,7 +6555,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0402FR-07453KL"
+		(property "Manufacturer_Part_Number" "RC0402FR-07432KL"
 			(at 187.96 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -6418,7 +6566,7 @@
 				)
 			)
 		)
-		(property "Supplier Part Number" "C137978"
+		(property "Supplier Part Number" "C137982"
 			(at 187.96 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -6664,7 +6812,7 @@
 		(uuid "0cabd97c-cebe-40e5-b60e-7774fe3a6ce7")
 	)
 	(symbol
-		(lib_id "FieldLink-Card_rev-A:C")
+		(lib_id "FieldLink-Card_rev-A:C_Kelvin4")
 		(at 200.66 97.79 0)
 		(unit 1)
 		(body_style 1)
@@ -6675,7 +6823,7 @@
 		(dnp no)
 		(uuid "3afc8a3d-636e-4e0e-9d6c-57c307b03aab")
 		(property "Reference" "C4"
-			(at 203.2 96.52 0)
+			(at 204.47 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6686,7 +6834,7 @@
 			)
 		)
 		(property "Value" "22uF"
-			(at 203.2 99.06 0)
+			(at 204.47 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6696,7 +6844,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0805_2012Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0805_2012Metric_Kelvin4"
 			(at 200.66 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -6767,6 +6915,12 @@
 		)
 		(pin "2"
 			(uuid "50afe449-8357-4087-aab8-19784164d5e1")
+		)
+		(pin "3"
+			(uuid "206992de-7ad4-4c05-a658-84a9fc9cadf4")
+		)
+		(pin "4"
+			(uuid "ad4071a9-7413-4a40-88fa-55115db8c8ad")
 		)
 		(instances
 			(project "FieldLink-Card_rev-A"
@@ -9381,7 +9535,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "FieldLink-Card_rev-A:TestPoint_Pad_D0.8mm"
 			(at 60.96 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -9403,7 +9557,7 @@
 				)
 			)
 		)
-		(property "Description" "SMD test pad 1.5 mm"
+		(property "Description" "SMD test pad 0.8 mm"
 			(at 60.96 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -9638,7 +9792,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "FieldLink-Card_rev-A:TestPoint_Pad_D0.8mm"
 			(at 91.44 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -9660,7 +9814,7 @@
 				)
 			)
 		)
-		(property "Description" "SMD test pad 1.5 mm"
+		(property "Description" "SMD test pad 0.8 mm"
 			(at 91.44 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -9806,7 +9960,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "FieldLink-Card_rev-A:TestPoint_Pad_D0.8mm"
 			(at 121.92 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -9828,7 +9982,7 @@
 				)
 			)
 		)
-		(property "Description" "SMD test pad 1.5 mm"
+		(property "Description" "SMD test pad 0.8 mm"
 			(at 121.92 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -9974,7 +10128,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "FieldLink-Card_rev-A:TestPoint_Pad_D0.8mm"
 			(at 152.4 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -9996,7 +10150,7 @@
 				)
 			)
 		)
-		(property "Description" "SMD test pad 1.5 mm"
+		(property "Description" "SMD test pad 0.8 mm"
 			(at 152.4 264.16 0)
 			(hide yes)
 			(show_name no)

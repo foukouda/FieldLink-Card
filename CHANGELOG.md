@@ -12,8 +12,14 @@ and this project uses [Semantic Versioning](https://semver.org/) (tags without a
 -   Complete schematic (137 parts): STM32U585 + LR2021 radio (868 MHz and 2.4 GHz), TPS25947 input protection,
     ADP7118 and LT3045 rails, 32 MHz TCXO, software antenna switch, RGB LED
 -   Board outline for the Framework Expansion Card (26 x 30 mm, 0.8 mm) with a first placement, not routed
+-   Complete 6-layer routing: radio, antenna lines, USB, supplies and STM32. DRC: 0 open connections, 0 clearance errors
+-   Ten test pads (TP1 to TP10, 0.8 mm) on the bottom side
 
 ### Changed
+
+-   Board stack-up from 4 to 6 layers (0.8 mm)
+-   Radio shield: Laird BMI-S-202 frame, between the two screws
+-   Side-view RGB LED, footprints of the radio parts as in the Semtech reference
 
 ### Fixed
 

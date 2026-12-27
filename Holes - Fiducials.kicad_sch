@@ -203,7 +203,7 @@
 		)
 		(uuid "183de3d2-f296-49f1-abdf-cd136cb8991b")
 	)
-	(text_box "Two M2 mounting holes (H1 and H2), not plated. They hold the board in the Expansion Card enclosure.\nNo fiducial on this revision."
+	(text_box "Two open notches for M2 screws (H1 and H2), 2.4 mm wide, not plated. They hold the board in the Expansion Card enclosure.\nNo fiducial on this revision."
 		(exclude_from_sim no)
 		(at 270.51 45.72 0)
 		(size 102.87 10)
@@ -251,7 +251,7 @@
 		)
 		(uuid "e5549444-6ac4-47e9-94ef-75560d929f55")
 	)
-	(text_box "MOUNTING HOLES   ·   H1 AND H2, M2, NOT PLATED"
+	(text_box "MOUNTING NOTCHES   ·   H1 AND H2, M2, OPEN AT THE BOARD EDGE"
 		(exclude_from_sim no)
 		(at 45.72 39.37 0)
 		(size 220.98 6.35)
@@ -418,7 +418,7 @@
 		)
 		(uuid "2e419383-4d93-4014-a92b-195e3c7fc463")
 	)
-	(text_box "• Keep the area of the screw head clear around each hole.\n• Do not put ceramic antennas, crystals or large capacitors near the holes."
+	(text_box "• Keep the area of the screw head clear around each notch.\n• Do not put ceramic antennas, crystals or large capacitors near the notches."
 		(exclude_from_sim no)
 		(at 270.51 92.96 0)
 		(size 102.87 9)
@@ -476,7 +476,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:MountingHole_2.2mm_M2"
+		(property "Footprint" "FieldLink-Card_rev-A:MountingHole_2.4mm_M2_OpenNotch"
 			(at 144.78 142.24 0)
 			(hide yes)
 			(show_name no)
@@ -553,7 +553,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:MountingHole_2.2mm_M2"
+		(property "Footprint" "FieldLink-Card_rev-A:MountingHole_2.4mm_M2_OpenNotch"
 			(at 152.4 142.24 0)
 			(hide yes)
 			(show_name no)

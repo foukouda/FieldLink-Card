@@ -2941,7 +2941,7 @@
 		)
 		(uuid "bee490c1-da46-415b-8100-5f23897fceca")
 	)
-	(text_box "• SIMO DC-DC: L111 2.2 µH LQM18PN (datasheet §3.6). VPAX and VDCC decoupled as the reference with FB112, FB113, FB114 (BLM03EB500SN1D) and C129-C134.\n• Antennas: 868 MHz external only (J3). 2.4 GHz: U7 BGS12WN6 selects the chip antenna ANT2 (DIO5 low: default, R119) or J4 (DIO5 high): the user changes the antenna in the software, with no solder work. U7: 0.22 dB typical at 2.4 GHz (0.34 max), 26 dBm max, 63 µA (Infineon Rev 2.9). Firmware: SetDioFunction, SetDioRfSwitchConfig.\n• L117, L118 27 nH to GND at the antenna ports of U7: 8 kV contact with this inductor (1 kV HBM without), and 0 V DC on the RF pins, as Infineon asks.\n• ANT2 sits at the open end, the rest of the card is inside the aluminium chassis: bench and short range only. No room for the 868 MHz chip antenna (9.5 mm ground clearance).\n• 868 MHz port R116/R112/R117: 1 dB pi attenuator (866R / 5.62R / 866R). With J3 open or shorted the PA sees VSWR 9:1 at most (datasheet table 3-2: 10:1 max). Cost: 1 dB in RX, set TX power 1 dB higher. Firmware still sets the PA OCP and stops TX on the PA OCP/OVP IRQ. To check on the bench with J3 open.\n• Pi pad C137/R114/C138 (2.4 GHz): 0R fitted, shunts not fitted. It lets us tune the port with a VNA or add a filter for the CE tests without a new board.\n• ANT2 Walsin RFANT3216120A5T: 2 dBi, 6 × 6 mm area without copper (Walsin land pattern). Walsin matches it with 6.8 nH in series (L116, start value): our board is different, tune L118/L116/C141 with a VNA.\n• SH1 RF shield over U2, Y2, L111 and both matching chains: keeps the laptop noise (CPU, RAM, Wi-Fi) out of the receiver and the SIMO, clock and PA harmonics in. Würth WE-SHC frame 3670190 + cover 3671190, about 2.2 mm high: it fits in the 2.95 mm of the shell, but the 1.5 mm lid needs a window above it (or a pocket that leaves 0.6 mm of lid). Not in JLC stock: soldered by hand. Measure RX sensitivity and spurious emissions with and without the cover.\n• C139 10 µF before FB114: local bulk for the TX current steps.\n• Power limits in the firmware: EU868 14 dBm ERP = 16.15 dBm EIRP → conducted max = 16.15 − G + Lc dBm (G antenna gain dBi, Lc cable loss dB), never above 14 dBm; duty cycle 1 % or LBT. 2.4 GHz: 10 dBm EIRP (EN 300 440) → conducted max = 10 − G + Lc dBm.\n• Technical file: RF exposure by calculation (EN 62311), RED cybersecurity EN 18031-1 (secure boot, signed firmware, no default password). DIO6 is not used: no-connect."
+	(text_box "• SIMO DC-DC: L111 2.2 µH LQM18PN (datasheet §3.6). VPAX and VDCC decoupled as the reference with FB112, FB113, FB114 (BLM03EB500SN1D) and C129-C134.\n• Antennas: 868 MHz external only (J3). 2.4 GHz: U7 BGS12WN6 selects the chip antenna ANT2 (DIO5 high: default, pull-up in U2) or J4 (DIO5 low): the user changes the antenna in the software, with no solder work. U7: 0.22 dB typical at 2.4 GHz (0.34 max), 26 dBm max, 63 µA (Infineon Rev 2.9). Firmware: SetDioFunction, SetDioRfSwitchConfig.\n• L117, L118 27 nH to GND at the antenna ports of U7: 8 kV contact with this inductor (1 kV HBM without), and 0 V DC on the RF pins, as Infineon asks.\n• ANT2 sits at the open end, the rest of the card is inside the aluminium chassis: bench and short range only. No room for the 868 MHz chip antenna (9.5 mm ground clearance).\n• 868 MHz port R116/R112/R117: 1 dB pi attenuator (866R / 5.62R / 866R). With J3 open or shorted the PA sees VSWR 9:1 at most (datasheet table 3-2: 10:1 max). Cost: 1 dB in RX, set TX power 1 dB higher. Firmware still sets the PA OCP and stops TX on the PA OCP/OVP IRQ. To check on the bench with J3 open.\n• Pi pad C137/R114/C138 (2.4 GHz): 0R fitted, shunts not fitted. It lets us tune the port with a VNA or add a filter for the CE tests without a new board.\n• ANT2 Walsin RFANT3216120A5T: 2 dBi, 6 × 6 mm area without copper (Walsin land pattern). Walsin matches it with 6.8 nH in series (L116, start value): our board is different, tune L118/L116/C141 with a VNA.\n• SH1 RF shield over U2, Y2, L111 and both matching chains: keeps the laptop noise (CPU, RAM, Wi-Fi) out of the receiver and the SIMO, clock and PA harmonics in. Laird BMI-S-202-F-20-R frame (16.5 × 16.5 mm) + BMI-S-202-C-20 cover, 2.15 mm high: it fits in the 2.95 mm of the shell, but the 1.5 mm lid needs a window above it (or a pocket that leaves 0.6 mm of lid). 16.5 mm wide: it goes between the two M2 screw heads (a 19 mm frame covers them). Soldered by hand. One alignment pin of the J2 cable comes out under the cover: remove the cover to program by SWD. Measure RX sensitivity and spurious emissions with and without the cover.\n• C139 10 µF before FB114: local bulk for the TX current steps.\n• Power limits in the firmware: EU868 14 dBm ERP = 16.15 dBm EIRP → conducted max = 16.15 − G + Lc dBm (G antenna gain dBi, Lc cable loss dB), never above 14 dBm; duty cycle 1 % or LBT. 2.4 GHz: 10 dBm EIRP (EN 300 440) → conducted max = 10 − G + Lc dBm.\n• Technical file: RF exposure by calculation (EN 62311), RED cybersecurity EN 18031-1 (secure boot, signed firmware, no default password). DIO6 is not used: no-connect."
 		(exclude_from_sim no)
 		(at 270.51 109.36 0)
 		(size 102.87 58.28)
@@ -2989,7 +2989,7 @@
 		)
 		(uuid "7468b6d3-6aa7-40a4-a028-7d14e692644f")
 	)
-	(text_box "• Copy the reference layout around U2 (datasheet Fig. 23-3, Semtech AN1200.66): parts in the same order, 0201 pads, GND vias around the RF parts.\n• 50 Ω microstrip on F.Cu over the GND plane of layer 2: ≈ 0.17 mm with the JLC04081H-3313 stack (to check with the JLC calculator).\n• 868 MHz pi pad right behind J3, then a short 50 Ω coplanar line into the MMCX pin pad (1.1 mm, Würth drawing). No copper on layer 2 under the pin pad: the pad then sees layer 3 (≈ 45 Ω instead of ≈ 15 Ω). Same pad rule for J4.\n• U7 between the 2.4 GHz pi pad, ANT2 and J4, outside the shield: short 50 Ω lines, C144 at VDD, L117 at RF2, L118 at RF1.\n• ANT2 on the board edge between J3 and J4, in a 6.6 × 6.5 mm area without copper on all layers (Walsin: 6 × 6 mm). Feed from L116, pad 1 towards the ground. L116/C141 right at the feed pad.\n• SH1 frame: 0.9 mm GND ring under the 0.3 mm wall (Würth recommends 1.5 mm; reduced so the Semtech placement fits), GND vias every 1 mm to layer 2. Seamless frame, no opening: the two 50 Ω lines leave on an inner layer (stripline, GND vias around the transitions). Antennas, MMCX, U7 and pi pads stay outside. Tune the matching with the cover on (it detunes 0201 parts).\n• L111, C129-C134 near their pins, short loop for LXA/LXB.\n• Y2 near XTA: R118 at the XTA pin, C143 at the Y2 output, C142 at the Y2 supply pad. No copper between the two pad rows of Y2 on the top layer (Epson). Keep Y2 away from L111 and the PA."
+	(text_box "• Copy the reference layout around U2 (datasheet Fig. 23-3, Semtech AN1200.66): parts in the same order, 0201 pads, GND vias around the RF parts.\n• 50 Ω microstrip on F.Cu over the GND plane of layer 2: 0.181 mm; on L3 between L2 and L4: 0.131 mm (JLC calculator, 6-layer stack JLC06081H-2116).\n• 868 MHz pi pad right behind J3, then a short 50 Ω coplanar line into the MMCX pin pad (1.1 mm, Würth drawing). No copper on layers 2 to 4 under the pin pad: the pad then sees layer 5 (≈ 45 Ω instead of ≈ 15 Ω). Same pad rule for J4.\n• U7 between the 2.4 GHz pi pad, ANT2 and J4, outside the shield: short 50 Ω lines, C144 at VDD, L117 at RF1 (J4), L118 at RF2 (ANT2).\n• ANT2 on the board edge between J3 and J4, in a 6.6 × 6.5 mm area without copper on all layers (Walsin: 6 × 6 mm). Feed from L116, pad 1 towards the ground. L116/C141 right at the feed pad.\n• SH1 frame: 1.0 mm GND lands of the Laird drawing, GND vias every 1 mm to layer 2, lands 2.65 mm from the screw centres H1 and H2. The wall has 8 openings (2.2 mm wide, 0.5 mm high) between the lands: a short layer 1 track can go through. The two 50 Ω lines leave on layer 3 (stripline, GND vias around the transitions). Antennas, MMCX, U7, D3 and D4 stay outside. Tune the matching with the cover on (it detunes 0201 parts).\n• L111, C129-C134 near their pins, short loop for LXA/LXB.\n• Y2 near XTA: R118 at the XTA pin, C143 at the Y2 output, C142 at the Y2 supply pad. No copper between the two pad rows of Y2 on the top layer (Epson). Keep Y2 away from L111 and the PA."
 		(exclude_from_sim no)
 		(at 270.51 175.26 0)
 		(size 102.87 36.98)
@@ -3146,7 +3146,7 @@
 		)
 		(uuid "08f181c5-8c84-46eb-a950-9cb99d5f27f4")
 	)
-	(text_box "SMD test pads, not in the BOM: Ø1.0 mm TP8 VR_PA (PA supply), TP9 VDCC (SIMO output), TP10 LR_VBAT (after FB14)."
+	(text_box "SMD test pads, not in the BOM: Ø0.8 mm TP8 VR_PA (PA supply), TP9 VDCC (SIMO output), TP10 LR_VBAT (after FB14)."
 		(exclude_from_sim no)
 		(at 45.72 249.35 0)
 		(size 172.72 35.65)
@@ -3472,7 +3472,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:L_0402_1005Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:L_0402_Semtech"
 			(at 163.83 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -3616,7 +3616,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 172.72 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -3817,7 +3817,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:L_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:L_0201_Semtech"
 			(at 166.37 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -3939,7 +3939,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 176.53 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -4073,7 +4073,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 190.5 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -4274,7 +4274,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:L_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:L_0201_Semtech"
 			(at 204.47 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -4396,7 +4396,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 204.47 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -4540,7 +4540,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 218.44 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -4731,7 +4731,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:L_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:L_0201_Semtech"
 			(at 224.79 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -4865,7 +4865,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 238.76 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -5068,7 +5068,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:L_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:L_0201_Semtech"
 			(at 248.92 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -5279,7 +5279,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:L_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:L_0201_Semtech"
 			(at 161.29 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -5413,7 +5413,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 175.26 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -5614,7 +5614,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 186.69 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -5776,7 +5776,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:L_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:L_0201_Semtech"
 			(at 140.97 144.78 0)
 			(hide yes)
 			(show_name no)
@@ -5920,7 +5920,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 132.08 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -6121,7 +6121,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:L_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:L_0201_Semtech"
 			(at 138.43 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -6243,7 +6243,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 128.27 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -6377,7 +6377,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 114.3 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -6578,7 +6578,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:L_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:L_0201_Semtech"
 			(at 102.87 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -6700,7 +6700,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 102.87 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -6844,7 +6844,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 88.9 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -7035,7 +7035,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:L_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:L_0201_Semtech"
 			(at 82.55 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -7169,7 +7169,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 68.58 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -7372,7 +7372,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:L_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:L_0201_Semtech"
 			(at 58.42 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -7583,7 +7583,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:L_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:L_0201_Semtech"
 			(at 140.97 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -7717,7 +7717,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 127 113.03 0)
 			(hide yes)
 			(show_name no)
@@ -7908,7 +7908,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 120.65 109.22 0)
 			(hide yes)
 			(show_name no)
@@ -8072,7 +8072,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:R_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:R_0201_Semtech"
 			(at 241.3 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -8263,7 +8263,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:R_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:R_0201_Semtech"
 			(at 234.95 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -8397,7 +8397,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:R_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:R_0201_Semtech"
 			(at 220.98 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -8644,7 +8644,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 58.42 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -8835,7 +8835,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:R_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:R_0201_Semtech"
 			(at 64.77 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -8969,7 +8969,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 76.2 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -9695,7 +9695,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "2e13617d-ec9a-4119-94a4-5e1e16a24242")
 		(property "Reference" "R119"
 			(at 86.36 96.52 0)
@@ -9708,7 +9708,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "DNP"
 			(at 86.36 99.06 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9741,7 +9741,7 @@
 				)
 			)
 		)
-		(property "Description" "100 kohm 1 % 0201, ANT_SEL pull-down: chip antenna while DIO5 is not driven"
+		(property "Description" "Not fitted. Old ANT_SEL pull-down: too weak against the DIO5 pull-up of U2 (40 kohm typ)"
 			(at 83.82 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -9881,7 +9881,17 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 81.28) (xy 114.3 81.28)
+			(xy 113.03 81.28) (xy 113.03 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b0f6f0e-27c1-4e0a-9d52-27122026a001")
+	)
+	(wire
+		(pts
+			(xy 111.76 81.28) (xy 113.03 81.28)
 		)
 		(stroke
 			(width 0)
@@ -10547,7 +10557,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 76.2) (xy 114.3 60.96)
+			(xy 114.3 76.2) (xy 114.3 81.28)
 		)
 		(stroke
 			(width 0)
@@ -10557,7 +10567,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 60.96) (xy 121.92 60.96)
+			(xy 113.03 60.96) (xy 121.92 60.96)
 		)
 		(stroke
 			(width 0)
@@ -11425,7 +11435,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0402_1005Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0402_Semtech"
 			(at 81.28 168.91 0)
 			(hide yes)
 			(show_name no)
@@ -11920,7 +11930,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0402_1005Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0402_Semtech"
 			(at 58.42 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -12255,7 +12265,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0402_1005Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0402_Semtech"
 			(at 81.28 189.23 0)
 			(hide yes)
 			(show_name no)
@@ -12478,7 +12488,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0402_1005Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0402_Semtech"
 			(at 58.42 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -12813,7 +12823,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0402_1005Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0402_Semtech"
 			(at 81.28 209.55 0)
 			(hide yes)
 			(show_name no)
@@ -13188,7 +13198,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 86.36 229.87 0)
 			(hide yes)
 			(show_name no)
@@ -13973,7 +13983,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:R_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:R_0201_Semtech"
 			(at 128.27 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -14095,7 +14105,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:C_0201_0603Metric"
+		(property "Footprint" "FieldLink-Card_rev-A:C_0201_Semtech"
 			(at 118.11 223.52 0)
 			(hide yes)
 			(show_name no)
@@ -14832,7 +14842,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "WE-SHC 3670190"
+		(property "Value" "BMI-S-202-F-20-R"
 			(at 193.04 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14843,7 +14853,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:Wurth_WE-SHC_3670190_3671190_Ring0.9mm"
+		(property "Footprint" "FieldLink-Card_rev-A:Laird_BMI-S-202-F-20-R_16.5x16.5mm"
 			(at 190.5 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -14854,7 +14864,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/3670190.pdf"
+		(property "Datasheet" "https://www.laird.com/sites/default/files/2024-04/BMI-S-202-R-20-Sales.pdf"
 			(at 190.5 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -14865,7 +14875,7 @@
 				)
 			)
 		)
-		(property "Description" "Shielding cabinet frame 19.0 x 13.9 x 2.0 mm, Würth WE-SHC seamless, with cover 3671190 (19.4 x 14.3 mm, about 2.2 mm high assembled). Over U2 and its matching, GND. Not in JLC stock: soldered by hand"
+		(property "Description" "Shielding cabinet frame 16.5 x 16.5 x 2.0 mm, Laird BMI-S-202-F-20-R, with cover BMI-S-202-C-20 (16.9 x 16.9 mm, 2.15 mm high assembled). Over U2 and its matching, GND. Soldered by hand"
 			(at 190.5 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -14876,7 +14886,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Würth Elektronik"
+		(property "Manufacturer_Name" "Laird Technologies"
 			(at 190.5 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -14887,7 +14897,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "3670190"
+		(property "Manufacturer_Part_Number" "BMI-S-202-F-20-R"
 			(at 190.5 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -15034,7 +15044,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:TestPoint_Pad_D1.0mm"
+		(property "Footprint" "FieldLink-Card_rev-A:TestPoint_Pad_D0.8mm"
 			(at 60.96 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -15056,7 +15066,7 @@
 				)
 			)
 		)
-		(property "Description" "SMD test pad 1.0 mm (small: on the RF side)"
+		(property "Description" "SMD test pad 0.8 mm (small: on the RF side)"
 			(at 60.96 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -15133,7 +15143,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "FieldLink-Card_rev-A:TestPoint_Pad_D0.8mm"
 			(at 91.44 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -15155,7 +15165,7 @@
 				)
 			)
 		)
-		(property "Description" "SMD test pad 1.5 mm"
+		(property "Description" "SMD test pad 0.8 mm"
 			(at 91.44 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -15232,7 +15242,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:TestPoint_Pad_D1.5mm"
+		(property "Footprint" "FieldLink-Card_rev-A:TestPoint_Pad_D0.8mm"
 			(at 121.92 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -15254,7 +15264,7 @@
 				)
 			)
 		)
-		(property "Description" "SMD test pad 1.5 mm"
+		(property "Description" "SMD test pad 0.8 mm"
 			(at 121.92 264.16 0)
 			(hide yes)
 			(show_name no)
