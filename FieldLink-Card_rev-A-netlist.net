@@ -1,7 +1,7 @@
 (export
 	(version "E")
 	(design
-		(source "/tmp/tmp-kibot-net_sch_print-of_u9zvz/FieldLink-Card_rev-A.kicad_sch")
+		(source "/tmp/tmp-kibot-net_sch_print-2tdf2owa/FieldLink-Card_rev-A.kicad_sch")
 		(date "Date")
 		(tool "Eeschema 10.0.9-10.0.9~ubuntu26.04.1")
 		(textvar
