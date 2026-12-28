@@ -9,7 +9,7 @@
     <textvar name="COMPANY">OPEN THRUST LAB</textvar>
     <textvar name="DESIGNER">SIEBERT DIMITRY</textvar>
     <textvar name="FABRICATION_NOTES"/>
-    <textvar name="GIT_HASH_PCB">a4716f2</textvar>
+    <textvar name="GIT_HASH_PCB">1858b7b</textvar>
     <textvar name="GIT_HASH_SCH">fa4802d</textvar>
     <textvar name="GIT_URL">https://github.com/foukouda/FieldLink-Card</textvar>
     <textvar name="PROJECT_NAME">FieldLink-Card_rev-A</textvar>
@@ -28,6 +28,10 @@ Added
 -   Complete 6-layer routing: radio, antenna lines, USB, supplies and STM32. DRC: 0 open connections, 0 clearance errors
 
 -   Ten test pads (TP1 to TP10, 0.8 mm) on the bottom side
+
+-   Silkscreen: name and serial number panels, antenna connector and test pad labels, pin 1 marks. No ink in the antenna
+
+    clearance area
 
 ___________________________________
 

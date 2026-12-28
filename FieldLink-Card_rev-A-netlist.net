@@ -1,7 +1,7 @@
 (export
 	(version "E")
 	(design
-		(source "/tmp/tmp-kibot-net_sch_print-2tdf2owa/FieldLink-Card_rev-A.kicad_sch")
+		(source "/tmp/tmp-kibot-net_sch_print-x9rhljf6/FieldLink-Card_rev-A.kicad_sch")
 		(date "Date")
 		(tool "Eeschema 10.0.9-10.0.9~ubuntu26.04.1")
 		(textvar
@@ -17,7 +17,7 @@
 			(name "FABRICATION_NOTES")
 		)
 		(textvar
-			(name "GIT_HASH_PCB") "a4716f2")
+			(name "GIT_HASH_PCB") "1858b7b")
 		(textvar
 			(name "GIT_HASH_SCH") "fa4802d")
 		(textvar
@@ -25,7 +25,7 @@
 		(textvar
 			(name "PROJECT_NAME") "FieldLink-Card_rev-A")
 		(textvar
-			(name "RELEASE_BODY_UNRELEASED") "___________________________________\n\nAdded\n\n-   Project started from the kicad-kibot skill (KDT template, KiCad 10)\n\n-   Complete schematic (137 parts): STM32U585 + LR2021 radio (868 MHz and 2.4 GHz), TPS25947 input protection,\n\n    ADP7118 and LT3045 rails, 32 MHz TCXO, software antenna switch, RGB LED\n\n-   Board outline for the Framework Expansion Card (26 x 30 mm, 0.8 mm) with a first placement, not routed\n\n-   Complete 6-layer routing: radio, antenna lines, USB, supplies and STM32. DRC: 0 open connections, 0 clearance errors\n\n-   Ten test pads (TP1 to TP10, 0.8 mm) on the bottom side\n\n___________________________________\n\nChanged\n\n-   Board stack-up from 4 to 6 layers (0.8 mm)\n\n-   Radio shield: Laird BMI-S-202 frame, between the two screws\n\n-   Side-view RGB LED, footprints of the radio parts as in the Semtech reference\n\n___________________________________\n\nFixed\n\n___________________________________\n\nRemoved")
+			(name "RELEASE_BODY_UNRELEASED") "___________________________________\n\nAdded\n\n-   Project started from the kicad-kibot skill (KDT template, KiCad 10)\n\n-   Complete schematic (137 parts): STM32U585 + LR2021 radio (868 MHz and 2.4 GHz), TPS25947 input protection,\n\n    ADP7118 and LT3045 rails, 32 MHz TCXO, software antenna switch, RGB LED\n\n-   Board outline for the Framework Expansion Card (26 x 30 mm, 0.8 mm) with a first placement, not routed\n\n-   Complete 6-layer routing: radio, antenna lines, USB, supplies and STM32. DRC: 0 open connections, 0 clearance errors\n\n-   Ten test pads (TP1 to TP10, 0.8 mm) on the bottom side\n\n-   Silkscreen: name and serial number panels, antenna connector and test pad labels, pin 1 marks. No ink in the antenna\n\n    clearance area\n\n___________________________________\n\nChanged\n\n-   Board stack-up from 4 to 6 layers (0.8 mm)\n\n-   Radio shield: Laird BMI-S-202 frame, between the two screws\n\n-   Side-view RGB LED, footprints of the radio parts as in the Semtech reference\n\n___________________________________\n\nFixed\n\n___________________________________\n\nRemoved")
 		(textvar
 			(name "RELEASE_DATE") "28-Dec-2026")
 		(textvar
