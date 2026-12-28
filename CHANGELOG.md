@@ -14,6 +14,8 @@ and this project uses [Semantic Versioning](https://semver.org/) (tags without a
 -   Board outline for the Framework Expansion Card (26 x 30 mm, 0.8 mm) with a first placement, not routed
 -   Complete 6-layer routing: radio, antenna lines, USB, supplies and STM32. DRC: 0 open connections, 0 clearance errors
 -   Ten test pads (TP1 to TP10, 0.8 mm) on the bottom side
+-   Silkscreen: name and serial number panels, antenna connector and test pad labels, pin 1 marks. No ink in the antenna
+    clearance area
 
 ### Changed
 
