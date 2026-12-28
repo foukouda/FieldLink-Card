@@ -23,6 +23,10 @@
 </p>
 
 <p align="center">
+  <img alt="FieldLink Card, 3D animation" src="Images/FieldLink-Card_rev-A-spin.webp" width="60%">
+</p>
+
+<p align="center">
   <img alt="FieldLink Card, radio side" src="Images/FieldLink-Card_rev-A-view_top.png" width="45%">
 &nbsp; &nbsp; &nbsp; &nbsp;
   <img alt="FieldLink Card, microcontroller side" src="Images/FieldLink-Card_rev-A-view_bottom.png" width="45%">
@@ -45,7 +49,7 @@ When a robot goes out of Wi-Fi range, the laptop loses it. **FieldLink Card** is
 ## Status
 
 > [!WARNING]
-> **This revision has never been built. Do not order it yet:** the checks before the first prototype are not finished. The figures on this page are design values or datasheet values, not measurements.
+> **This revision has never been built. Do not order it yet:** the checks before the first prototype are not finished. The figures on this page are design, datasheet or calculated values, not measurements.
 
 | Area | State |
 | --- | --- |
@@ -108,6 +112,40 @@ The firmware selects J4 or ANT2 with the switch U7. There is no 868 MHz antenna 
 
 ***
 
+## Simulations
+
+> [!NOTE]
+> **These results are calculated, not measured.** Heat, signal and current use the real copper of the board (27 December 2026). The wave uses a simplified laptop and a simple antenna. The first prototype must confirm these results.
+
+<p align="center">
+  <img alt="Heat in the board, radio on 10 % of the time" src="Images/Simulation/heat.webp" width="45%">
+&nbsp;
+  <img alt="868 MHz signal from the radio chip to the antenna connector" src="Images/Simulation/signal.webp" width="45%">
+</p>
+<p align="center">
+  <img alt="868 MHz wave around the laptop" src="Images/Simulation/wave.webp" width="45%">
+&nbsp;
+  <img alt="Supply current in the six copper layers" src="Images/Simulation/current.webp" width="45%">
+</p>
+
+| Question | Calculated result |
+| --- | --- |
+| Hottest point, radio idle | 37 °C in 25 °C air |
+| Hottest point, radio transmitting 10 % of the time | 43 °C in 25 °C air, 69 °C in 45 °C air |
+| Hottest point, radio transmitting 50 % of the time | 87 °C in 45 °C air |
+| Hottest point, radio transmitting all the time at full power | 111 °C in 45 °C air with a plastic shell, 91 °C with an aluminium shell. **Too hot: the firmware must limit the transmission time** |
+| Largest voltage drop in the supply copper | 6 mV |
+| Voltage peak when the card is plugged in | 8.4 V, for 28 V permitted by the input protection |
+| Impedance of the USB pair | 83 to 90 Ω, for a target of 90 Ω |
+
+The heat animation uses a simpler model that follows the time: it gives 72 °C where the table gives 69 °C.
+
+**Not settled by calculation:** the 2.4 GHz matching, the resistance to electrostatic discharge and the radio emissions. These points need measurements on a real board.
+
+Tools: OpenFOAM for the heat, openEMS for the wave around the laptop, our own FDTD solver for the signals in the board, Blender for the pictures.
+
+***
+
 ## Schematic
 
 | Sheet | Content |
@@ -118,7 +156,7 @@ The firmware selects J4 or ANT2 with the switch U7. There is no 868 MHz antenna 
 | [Connectors](<Connectors.kicad_sch>) | USB-C plug, USB filter, MMCX connectors, programming port |
 | [Holes - Fiducials](<Holes - Fiducials.kicad_sch>) | M2 notches |
 
-Each sheet has notes that explain the design choices, the calculations and the layout rules.
+To read the schematic without KiCad, open the [PDF](Schematic/FieldLink-Card_rev-A-schematic.pdf). Each sheet has notes that explain the design choices, the calculations and the layout rules.
 
 ### Programming and test points
 
@@ -144,7 +182,7 @@ The symbols and footprints are in `lib/`. The 3D model of the USB-C plug (Molex 
 | Folder | Content |
 | --- | --- |
 | `lib/` | Symbols, footprints and 3D models |
-| `Images/` | Renders |
+| `Images/` | Renders and simulation animations |
 | `kibot_yaml/`, `kibot_resources/` | Automatic generation of the documents with [KiBot](https://github.com/INTI-CMNB/KiBot) |
 | `Templates/`, `Logos/` | Drawing sheets and logos |
 
