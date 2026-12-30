@@ -22,6 +22,8 @@ and this project uses [Semantic Versioning](https://semver.org/) (tags without a
 -   Board stack-up from 4 to 6 layers (0.8 mm)
 -   Radio shield: Laird BMI-S-202 frame, between the two screws
 -   Side-view RGB LED, footprints of the radio parts as in the Semtech reference
+-   On-board 2.4 GHz antenna (ANT2): matching parts L116 and C141 now 0.4 mm from the antenna pad (4.6 mm before), as in
+    the Walsin datasheet. Ground vias around the antenna line moved
 
 ### Fixed
 
