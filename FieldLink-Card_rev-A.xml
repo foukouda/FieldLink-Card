@@ -9,7 +9,7 @@
     <textvar name="COMPANY">OPEN THRUST LAB</textvar>
     <textvar name="DESIGNER">SIEBERT DIMITRY</textvar>
     <textvar name="FABRICATION_NOTES"/>
-    <textvar name="GIT_HASH_PCB">1858b7b</textvar>
+    <textvar name="GIT_HASH_PCB">8b2c492</textvar>
     <textvar name="GIT_HASH_SCH">fa4802d</textvar>
     <textvar name="GIT_URL">https://github.com/foukouda/FieldLink-Card</textvar>
     <textvar name="PROJECT_NAME">FieldLink-Card_rev-A</textvar>
@@ -43,6 +43,10 @@ Changed
 
 -   Side-view RGB LED, footprints of the radio parts as in the Semtech reference
 
+-   On-board 2.4 GHz antenna (ANT2): matching parts L116 and C141 now 0.4 mm from the antenna pad (4.6 mm before), as in
+
+    the Walsin datasheet. Ground vias around the antenna line moved
+
 ___________________________________
 
 Fixed
@@ -50,8 +54,8 @@ Fixed
 ___________________________________
 
 Removed</textvar>
-    <textvar name="RELEASE_DATE">28-Dec-2026</textvar>
-    <textvar name="RELEASE_DATE_NUM">2026-12-28</textvar>
+    <textvar name="RELEASE_DATE">30-Dec-2026</textvar>
+    <textvar name="RELEASE_DATE_NUM">2026-12-30</textvar>
     <textvar name="RELEASE_TITLE_UNRELEASED">Version Unreleased</textvar>
     <textvar name="REVISION">+ (Unreleased)</textvar>
     <textvar name="SHEET_NAME_1">Cover Page</textvar>
