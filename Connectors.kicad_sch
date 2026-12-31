@@ -3326,7 +3326,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF"
+		(property "Value" "100nF 50V"
 			(at 142.24 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3359,7 +3359,7 @@
 				)
 			)
 		)
-		(property "Description" "100 nF 16 V X7R 0402, VBUS at J1: high-frequency return of the USB-C plug"
+		(property "Description" "100 nF 50 V X7R 0402, VBUS at J1: high-frequency return of the USB-C plug (hot plug: 8.4 V calculated)"
 			(at 139.7 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -3381,7 +3381,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "GRM155R71C104KA88D"
+		(property "Manufacturer_Part_Number" "GRM155R71H104KE14D"
 			(at 139.7 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -3392,7 +3392,7 @@
 				)
 			)
 		)
-		(property "Supplier Part Number" "C71629"
+		(property "Supplier Part Number" "C77020"
 			(at 139.7 128.27 0)
 			(hide yes)
 			(show_name no)

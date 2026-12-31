@@ -2626,6 +2626,109 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "FieldLink-Card_rev-A:RF_Shield_Cover"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board no)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "H"
+				(at 0 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "RF shield cover"
+				(at 0 4.445 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Snap-on cover for a board shield, no pin"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "shield cover"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "RF_Shield_Cover_0_1"
+				(circle
+					(center 0 1.27)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "FieldLink-Card_rev-A:TestPoint"
 			(pin_numbers
 				(hide yes)
@@ -2941,7 +3044,7 @@
 		)
 		(uuid "bee490c1-da46-415b-8100-5f23897fceca")
 	)
-	(text_box "• SIMO DC-DC: L111 2.2 µH LQM18PN (datasheet §3.6). VPAX and VDCC decoupled as the reference with FB112, FB113, FB114 (BLM03EB500SN1D) and C129-C134.\n• Antennas: 868 MHz external only (J3). 2.4 GHz: U7 BGS12WN6 selects the chip antenna ANT2 (DIO5 high: default, pull-up in U2) or J4 (DIO5 low): the user changes the antenna in the software, with no solder work. U7: 0.22 dB typical at 2.4 GHz (0.34 max), 26 dBm max, 63 µA (Infineon Rev 2.9). Firmware: SetDioFunction, SetDioRfSwitchConfig.\n• L117, L118 27 nH to GND at the antenna ports of U7: 8 kV contact with this inductor (1 kV HBM without), and 0 V DC on the RF pins, as Infineon asks.\n• ANT2 sits at the open end, the rest of the card is inside the aluminium chassis: bench and short range only. No room for the 868 MHz chip antenna (9.5 mm ground clearance).\n• 868 MHz port R116/R112/R117: 1 dB pi attenuator (866R / 5.62R / 866R). With J3 open or shorted the PA sees VSWR 9:1 at most (datasheet table 3-2: 10:1 max). Cost: 1 dB in RX, set TX power 1 dB higher. Firmware still sets the PA OCP and stops TX on the PA OCP/OVP IRQ. To check on the bench with J3 open.\n• Pi pad C137/R114/C138 (2.4 GHz): 0R fitted, shunts not fitted. It lets us tune the port with a VNA or add a filter for the CE tests without a new board.\n• ANT2 Walsin RFANT3216120A5T: 2 dBi, 6 × 6 mm area without copper (Walsin land pattern). Walsin matches it with 6.8 nH in series (L116, start value): our board is different, tune L118/L116/C141 with a VNA.\n• SH1 RF shield over U2, Y2, L111 and both matching chains: keeps the laptop noise (CPU, RAM, Wi-Fi) out of the receiver and the SIMO, clock and PA harmonics in. Laird BMI-S-202-F-20-R frame (16.5 × 16.5 mm) + BMI-S-202-C-20 cover, 2.15 mm high: it fits in the 2.95 mm of the shell, but the 1.5 mm lid needs a window above it (or a pocket that leaves 0.6 mm of lid). 16.5 mm wide: it goes between the two M2 screw heads (a 19 mm frame covers them). Soldered by hand. One alignment pin of the J2 cable comes out under the cover: remove the cover to program by SWD. Measure RX sensitivity and spurious emissions with and without the cover.\n• C139 10 µF before FB114: local bulk for the TX current steps.\n• Power limits in the firmware: EU868 14 dBm ERP = 16.15 dBm EIRP → conducted max = 16.15 − G + Lc dBm (G antenna gain dBi, Lc cable loss dB), never above 14 dBm; duty cycle 1 % or LBT. 2.4 GHz: 10 dBm EIRP (EN 300 440) → conducted max = 10 − G + Lc dBm.\n• Technical file: RF exposure by calculation (EN 62311), RED cybersecurity EN 18031-1 (secure boot, signed firmware, no default password). DIO6 is not used: no-connect."
+	(text_box "• SIMO DC-DC: L111 2.2 µH LQM18PN (datasheet §3.6). VPAX and VDCC decoupled as the reference with FB112, FB113, FB114 (BLM03EB500SN1D) and C129-C134.\n• Antennas: 868 MHz external only (J3). 2.4 GHz: U7 BGS12WN6 selects the chip antenna ANT2 (DIO5 high: default, pull-up in U2) or J4 (DIO5 low): the user changes the antenna in the software, with no solder work. U7: 0.22 dB typical at 2.4 GHz (0.34 max), 26 dBm max, 63 µA (Infineon Rev 2.9). Firmware: SetDioFunction, SetDioRfSwitchConfig.\n• L117, L118 27 nH to GND at the antenna ports of U7: 8 kV contact with this inductor (1 kV HBM without), and 0 V DC on the RF pins, as Infineon asks.\n• ANT2 sits at the open end, the rest of the card is inside the aluminium chassis: bench and short range only. No room for the 868 MHz chip antenna (9.5 mm ground clearance).\n• 868 MHz port R116/R112/R117: 1 dB pi attenuator (866R / 5.6R / 866R; R112 is 0402, 0.1 W: 57 mW with J3 shorted). With J3 open or shorted the PA sees VSWR 9:1 at most (datasheet table 3-2: 10:1 max). Cost: 1 dB in RX, set TX power 1 dB higher. Firmware still sets the PA OCP and stops TX on the PA OCP/OVP IRQ. To check on the bench with J3 open.\n• Pi pad C137/R114/C138 (2.4 GHz): 0R fitted, shunts not fitted. It lets us tune the port with a VNA or add a filter for the CE tests without a new board.\n• ANT2 Walsin RFANT3216120A5T: 2 dBi, 6 × 6 mm area without copper (Walsin land pattern). Walsin matches it with 6.8 nH in series (L116, start value): our board is different, tune L118/L116/C141 with a VNA.\n• SH1 RF shield over U2, Y2, L111 and both matching chains: keeps the laptop noise (CPU, RAM, Wi-Fi) out of the receiver and the SIMO, clock and PA harmonics in. Laird BMI-S-202-F-20-R frame (16.5 × 16.5 mm) + BMI-S-202-C-20 cover, 2.15 mm high: under the aluminium lid. U2 heat: 4 × 4 × 1.5 mm soft pad, then paste to the lid. 16.5 mm wide: it goes between the two M2 screw heads (a 19 mm frame covers them). Soldered by hand. One alignment pin of the J2 cable comes out under the cover: remove the cover to program by SWD. Measure RX sensitivity and spurious emissions with and without the cover.\n• C139 10 µF before FB114: local bulk for the TX current steps.\n• Power limits in the firmware: EU868 14 dBm ERP = 16.15 dBm EIRP → conducted max = 16.15 − G + Lc dBm (G antenna gain dBi, Lc cable loss dB), never above 14 dBm; duty cycle 1 % or LBT. 2.4 GHz: 10 dBm EIRP (EN 300 440) → conducted max = 10 − G + Lc dBm.\n• Technical file: RF exposure by calculation (EN 62311), RED cybersecurity EN 18031-1 (secure boot, signed firmware, no default password). DIO6 is not used: no-connect."
 		(exclude_from_sim no)
 		(at 270.51 109.36 0)
 		(size 102.87 58.28)
@@ -8253,7 +8356,7 @@
 				)
 			)
 		)
-		(property "Value" "5.62R"
+		(property "Value" "5.6R"
 			(at 234.95 74.93 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8263,7 +8366,7 @@
 				)
 			)
 		)
-		(property "Footprint" "FieldLink-Card_rev-A:R_0201_Semtech"
+		(property "Footprint" "FieldLink-Card_rev-A:R_0402_RF_Pad0.50x0.50mm"
 			(at 234.95 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -8285,7 +8388,7 @@
 				)
 			)
 		)
-		(property "Description" "5.62 ohm 1 % 0201, 868 MHz 1 dB attenuator (series): PA protection, no antenna on J3"
+		(property "Description" "5.6 ohm 5 % 0402 0.1 W, 868 MHz 1 dB attenuator (series): PA protection, no antenna on J3 (57 mW calculated with J3 in short circuit)"
 			(at 234.95 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -8296,7 +8399,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "UNI-ROYAL"
+		(property "Manufacturer_Name" "Panasonic"
 			(at 234.95 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -8307,7 +8410,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "0201WMF562KTEE"
+		(property "Manufacturer_Part_Number" "ERJ2GEJ5R6X"
 			(at 234.95 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -8318,7 +8421,7 @@
 				)
 			)
 		)
-		(property "Supplier Part Number" "C423477"
+		(property "Supplier Part Number" "C412903"
 			(at 234.95 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -14826,10 +14929,10 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files no)
-		(dnp yes)
+		(dnp no)
 		(uuid "3c08d931-c4b5-4693-b0f0-14f3f44bf0cf")
 		(property "Reference" "SH1"
 			(at 193.04 223.52 0)
@@ -14875,7 +14978,7 @@
 				)
 			)
 		)
-		(property "Description" "Shielding cabinet frame 16.5 x 16.5 x 2.0 mm, Laird BMI-S-202-F-20-R, with cover BMI-S-202-C-20 (16.9 x 16.9 mm, 2.15 mm high assembled). Over U2 and its matching, GND. Soldered by hand"
+		(property "Description" "Shielding cabinet frame 16.5 x 16.5 x 2.0 mm, Laird BMI-S-202-F-20-R, with cover SH2 (2.15 mm high assembled). Over U2 and its matching, GND. Soldered by hand"
 			(at 190.5 226.06 0)
 			(hide yes)
 			(show_name no)
@@ -14926,6 +15029,114 @@
 			(project "FieldLink-Card_rev-A"
 				(path "/8f7323a2-cd6a-4eae-b718-676dffcb6ec2/397927d1-b530-4fc4-8c45-69626f01402d/5cf8a963-37d9-4cf5-8212-00500da0179e"
 					(reference "SH1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "FieldLink-Card_rev-A:RF_Shield_Cover")
+		(at 223.52 226.06 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "1d204697-e027-55b9-9b3c-33252f71e887")
+		(property "Reference" "SH2"
+			(at 226.06 223.52 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "BMI-S-202-C-20"
+			(at 226.06 226.06 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 223.52 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.laird.com/sites/default/files/2024-04/BMI-S-202-R-20-Sales.pdf"
+			(at 223.52 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Cover for the shield frame SH1, 16.9 x 16.9 mm, 0.15 mm tinned steel, Laird BMI-S-202-C-20. Snap it on by hand, after the programming through J2 and with the thermal pad on U2"
+			(at 223.52 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Laird Technologies"
+			(at 223.52 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "BMI-S-202-C-20"
+			(at 223.52 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Supplier Part Number" ""
+			(at 223.52 226.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "FieldLink-Card_rev-A"
+				(path "/8f7323a2-cd6a-4eae-b718-676dffcb6ec2/397927d1-b530-4fc4-8c45-69626f01402d/5cf8a963-37d9-4cf5-8212-00500da0179e"
+					(reference "SH2")
 					(unit 1)
 				)
 			)

@@ -53,13 +53,13 @@ When a robot goes out of Wi-Fi range, the laptop loses it. **FieldLink Card** is
 
 | Area | State |
 | --- | --- |
-| Schematic | Complete, 137 parts. ERC: 0 |
+| Schematic | Complete, 138 parts. ERC: 0 |
 | PCB | Routed, 6 layers, 0 open connections, 0 differences with the schematic |
-| DRC | 79 errors: 76 courtyard overlaps (very dense placement) and 3 gaps in the USB pair. 83 warnings: footprints different from the library |
+| DRC | 84 errors: 81 courtyard overlaps (very dense placement) and 3 gaps in the USB pair. 83 warnings: footprints different from the library |
 | Bill of materials | Manufacturer and part number on every fitted part |
 | Firmware | Not in this repository yet |
 | Prototype | Not built |
-| CE marking | None. The card is not a certified radio product |
+| CE marking | None. The card is not a certified radio product. The CE logo on the silkscreen is only prepared for a later version: it does not show conformity |
 
 ***
 
