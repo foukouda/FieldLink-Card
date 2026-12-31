@@ -9,7 +9,7 @@
     <textvar name="COMPANY">OPEN THRUST LAB</textvar>
     <textvar name="DESIGNER">SIEBERT DIMITRY</textvar>
     <textvar name="FABRICATION_NOTES"/>
-    <textvar name="GIT_HASH_PCB">8b2c492</textvar>
+    <textvar name="GIT_HASH_PCB">2a53ff0</textvar>
     <textvar name="GIT_HASH_SCH">fa4802d</textvar>
     <textvar name="GIT_URL">https://github.com/foukouda/FieldLink-Card</textvar>
     <textvar name="PROJECT_NAME">FieldLink-Card_rev-A</textvar>
@@ -33,6 +33,12 @@ Added
 
     clearance area
 
+-   Shield cover SH2 (Laird BMI-S-202-C-20) in the schematic and in the bill of materials
+
+-   CE and crossed-out bin logos on the bottom silkscreen, prepared for a later version. The card is not certified
+
+-   Eleven ground vias near J1, J3, J4 and D3
+
 ___________________________________
 
 Changed
@@ -47,15 +53,23 @@ Changed
 
     the Walsin datasheet. Ground vias around the antenna line moved
 
+-   C22 (VBUS at the USB-C plug): 50 V part, 16 V before
+
+-   R112 (868 MHz line): 5.6 ohm, 0402, 100 mW. Before: 5.62 ohm, 0201, 50 mW
+
+-   Shield frame SH1 is now a fitted part
+
 ___________________________________
 
 Fixed
 
+-   Solder paste added on the pads of ANT2, J3 and J4: it was missing
+
 ___________________________________
 
 Removed</textvar>
-    <textvar name="RELEASE_DATE">30-Dec-2026</textvar>
-    <textvar name="RELEASE_DATE_NUM">2026-12-30</textvar>
+    <textvar name="RELEASE_DATE">31-Dec-2026</textvar>
+    <textvar name="RELEASE_DATE_NUM">2026-12-31</textvar>
     <textvar name="RELEASE_TITLE_UNRELEASED">Version Unreleased</textvar>
     <textvar name="REVISION">+ (Unreleased)</textvar>
     <textvar name="SHEET_NAME_1">Cover Page</textvar>
@@ -2765,21 +2779,21 @@ Removed</textvar>
       </units>
     </comp>
     <comp ref="R112">
-      <value>5.62R</value>
-      <footprint>FieldLink-Card_rev-A:R_0201_Semtech</footprint>
-      <description>5.62 ohm 1 % 0201, 868 MHz 1 dB attenuator (series): PA protection, no antenna on J3</description>
+      <value>5.6R</value>
+      <footprint>FieldLink-Card_rev-A:R_0402_RF_Pad0.50x0.50mm</footprint>
+      <description>5.6 ohm 5 % 0402 0.1 W, 868 MHz 1 dB attenuator (series): PA protection, no antenna on J3 (57 mW calculated with J3 in short circuit)</description>
       <fields>
-        <field name="Manufacturer_Name">UNI-ROYAL</field>
-        <field name="Manufacturer_Part_Number">0201WMF562KTEE</field>
-        <field name="Supplier Part Number">C423477</field>
-        <field name="Footprint">FieldLink-Card_rev-A:R_0201_Semtech</field>
+        <field name="Manufacturer_Name">Panasonic</field>
+        <field name="Manufacturer_Part_Number">ERJ2GEJ5R6X</field>
+        <field name="Supplier Part Number">C412903</field>
+        <field name="Footprint">FieldLink-Card_rev-A:R_0402_RF_Pad0.50x0.50mm</field>
         <field name="Datasheet"/>
-        <field name="Description">5.62 ohm 1 % 0201, 868 MHz 1 dB attenuator (series): PA protection, no antenna on J3</field>
+        <field name="Description">5.6 ohm 5 % 0402 0.1 W, 868 MHz 1 dB attenuator (series): PA protection, no antenna on J3 (57 mW calculated with J3 in short circuit)</field>
       </fields>
       <libsource lib="FieldLink-Card_rev-A" part="R" description="Resistor"/>
-      <property name="Manufacturer_Name" value="UNI-ROYAL"/>
-      <property name="Manufacturer_Part_Number" value="0201WMF562KTEE"/>
-      <property name="Supplier Part Number" value="C423477"/>
+      <property name="Manufacturer_Name" value="Panasonic"/>
+      <property name="Manufacturer_Part_Number" value="ERJ2GEJ5R6X"/>
+      <property name="Supplier Part Number" value="C412903"/>
       <property name="Sheetname" value="LR2021_Radio"/>
       <property name="Sheetfile" value="LR2021 - Radio.kicad_sch"/>
       <property name="ki_keywords" value="R res resistor"/>
@@ -2955,14 +2969,14 @@ Removed</textvar>
       <value>BMI-S-202-F-20-R</value>
       <footprint>FieldLink-Card_rev-A:Laird_BMI-S-202-F-20-R_16.5x16.5mm</footprint>
       <datasheet>https://www.laird.com/sites/default/files/2024-04/BMI-S-202-R-20-Sales.pdf</datasheet>
-      <description>Shielding cabinet frame 16.5 x 16.5 x 2.0 mm, Laird BMI-S-202-F-20-R, with cover BMI-S-202-C-20 (16.9 x 16.9 mm, 2.15 mm high assembled). Over U2 and its matching, GND. Soldered by hand</description>
+      <description>Shielding cabinet frame 16.5 x 16.5 x 2.0 mm, Laird BMI-S-202-F-20-R, with cover SH2 (2.15 mm high assembled). Over U2 and its matching, GND. Soldered by hand</description>
       <fields>
         <field name="Manufacturer_Name">Laird Technologies</field>
         <field name="Manufacturer_Part_Number">BMI-S-202-F-20-R</field>
         <field name="Supplier Part Number"/>
         <field name="Footprint">FieldLink-Card_rev-A:Laird_BMI-S-202-F-20-R_16.5x16.5mm</field>
         <field name="Datasheet">https://www.laird.com/sites/default/files/2024-04/BMI-S-202-R-20-Sales.pdf</field>
-        <field name="Description">Shielding cabinet frame 16.5 x 16.5 x 2.0 mm, Laird BMI-S-202-F-20-R, with cover BMI-S-202-C-20 (16.9 x 16.9 mm, 2.15 mm high assembled). Over U2 and its matching, GND. Soldered by hand</field>
+        <field name="Description">Shielding cabinet frame 16.5 x 16.5 x 2.0 mm, Laird BMI-S-202-F-20-R, with cover SH2 (2.15 mm high assembled). Over U2 and its matching, GND. Soldered by hand</field>
       </fields>
       <libsource lib="FieldLink-Card_rev-A" part="RF_Shield" description="Mounting Hole with connection"/>
       <property name="Manufacturer_Name" value="Laird Technologies"/>
@@ -2970,9 +2984,7 @@ Removed</textvar>
       <property name="Supplier Part Number" value=""/>
       <property name="Sheetname" value="LR2021_Radio"/>
       <property name="Sheetfile" value="LR2021 - Radio.kicad_sch"/>
-      <property name="exclude_from_bom"/>
       <property name="exclude_from_pos_files"/>
-      <property name="dnp"/>
       <property name="ki_keywords" value="mounting hole"/>
       <property name="ki_fp_filters" value="MountingHole*Pad*"/>
       <sheetpath names="/Project Architecture/LR2021_Radio/" tstamps="/397927d1-b530-4fc4-8c45-69626f01402d/5cf8a963-37d9-4cf5-8212-00500da0179e/"/>
@@ -2982,6 +2994,35 @@ Removed</textvar>
           <pins>
             <pin num="1"/>
           </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="SH2">
+      <value>BMI-S-202-C-20</value>
+      <datasheet>https://www.laird.com/sites/default/files/2024-04/BMI-S-202-R-20-Sales.pdf</datasheet>
+      <description>Cover for the shield frame SH1, 16.9 x 16.9 mm, 0.15 mm tinned steel, Laird BMI-S-202-C-20. Snap it on by hand, after the programming through J2 and with the thermal pad on U2</description>
+      <fields>
+        <field name="Manufacturer_Name">Laird Technologies</field>
+        <field name="Manufacturer_Part_Number">BMI-S-202-C-20</field>
+        <field name="Supplier Part Number"/>
+        <field name="Footprint"/>
+        <field name="Datasheet">https://www.laird.com/sites/default/files/2024-04/BMI-S-202-R-20-Sales.pdf</field>
+        <field name="Description">Cover for the shield frame SH1, 16.9 x 16.9 mm, 0.15 mm tinned steel, Laird BMI-S-202-C-20. Snap it on by hand, after the programming through J2 and with the thermal pad on U2</field>
+      </fields>
+      <libsource lib="FieldLink-Card_rev-A" part="RF_Shield_Cover" description="Snap-on cover for a board shield, no pin"/>
+      <property name="Manufacturer_Name" value="Laird Technologies"/>
+      <property name="Manufacturer_Part_Number" value="BMI-S-202-C-20"/>
+      <property name="Supplier Part Number" value=""/>
+      <property name="Sheetname" value="LR2021_Radio"/>
+      <property name="Sheetfile" value="LR2021 - Radio.kicad_sch"/>
+      <property name="exclude_from_board"/>
+      <property name="exclude_from_pos_files"/>
+      <property name="ki_keywords" value="shield cover"/>
+      <sheetpath names="/Project Architecture/LR2021_Radio/" tstamps="/397927d1-b530-4fc4-8c45-69626f01402d/5cf8a963-37d9-4cf5-8212-00500da0179e/"/>
+      <tstamps>1d204697-e027-55b9-9b3c-33252f71e887</tstamps>
+      <units>
+        <unit name="A">
+          <pins/>
         </unit>
       </units>
     </comp>
@@ -4283,21 +4324,21 @@ Removed</textvar>
       </units>
     </comp>
     <comp ref="C22">
-      <value>100nF</value>
+      <value>100nF 50V</value>
       <footprint>FieldLink-Card_rev-A:C_0402_1005Metric</footprint>
-      <description>100 nF 16 V X7R 0402, VBUS at J1: high-frequency return of the USB-C plug</description>
+      <description>100 nF 50 V X7R 0402, VBUS at J1: high-frequency return of the USB-C plug (hot plug: 8.4 V calculated)</description>
       <fields>
         <field name="Manufacturer_Name">Murata</field>
-        <field name="Manufacturer_Part_Number">GRM155R71C104KA88D</field>
-        <field name="Supplier Part Number">C71629</field>
+        <field name="Manufacturer_Part_Number">GRM155R71H104KE14D</field>
+        <field name="Supplier Part Number">C77020</field>
         <field name="Footprint">FieldLink-Card_rev-A:C_0402_1005Metric</field>
         <field name="Datasheet"/>
-        <field name="Description">100 nF 16 V X7R 0402, VBUS at J1: high-frequency return of the USB-C plug</field>
+        <field name="Description">100 nF 50 V X7R 0402, VBUS at J1: high-frequency return of the USB-C plug (hot plug: 8.4 V calculated)</field>
       </fields>
       <libsource lib="FieldLink-Card_rev-A" part="C" description="Unpolarized capacitor"/>
       <property name="Manufacturer_Name" value="Murata"/>
-      <property name="Manufacturer_Part_Number" value="GRM155R71C104KA88D"/>
-      <property name="Supplier Part Number" value="C71629"/>
+      <property name="Manufacturer_Part_Number" value="GRM155R71H104KE14D"/>
+      <property name="Supplier Part Number" value="C77020"/>
       <property name="Sheetname" value="Connectors"/>
       <property name="Sheetfile" value="Connectors.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -5007,6 +5048,16 @@ Removed</textvar>
       <pins>
         <pin num="1" name="1" type="input"/>
       </pins>
+    </libpart>
+    <libpart lib="FieldLink-Card_rev-A" part="RF_Shield_Cover">
+      <description>Snap-on cover for a board shield, no pin</description>
+      <fields>
+        <field name="Reference">H</field>
+        <field name="Value">RF shield cover</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description">Snap-on cover for a board shield, no pin</field>
+      </fields>
     </libpart>
     <libpart lib="FieldLink-Card_rev-A" part="R_Pack04">
       <description>4 resistor network, parallel topology</description>
