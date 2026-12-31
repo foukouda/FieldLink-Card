@@ -1,7 +1,7 @@
 (export
 	(version "E")
 	(design
-		(source "/tmp/tmp-kibot-net_sch_print-xpptcltf/FieldLink-Card_rev-A.kicad_sch")
+		(source "/tmp/tmp-kibot-net_sch_print-40ggpfwa/FieldLink-Card_rev-A.kicad_sch")
 		(date "Date")
 		(tool "Eeschema 10.0.9-10.0.9~ubuntu26.04.1")
 		(textvar
@@ -17,7 +17,7 @@
 			(name "FABRICATION_NOTES")
 		)
 		(textvar
-			(name "GIT_HASH_PCB") "8b2c492")
+			(name "GIT_HASH_PCB") "2a53ff0")
 		(textvar
 			(name "GIT_HASH_SCH") "fa4802d")
 		(textvar
@@ -25,11 +25,11 @@
 		(textvar
 			(name "PROJECT_NAME") "FieldLink-Card_rev-A")
 		(textvar
-			(name "RELEASE_BODY_UNRELEASED") "___________________________________\n\nAdded\n\n-   Project started from the kicad-kibot skill (KDT template, KiCad 10)\n\n-   Complete schematic (137 parts): STM32U585 + LR2021 radio (868 MHz and 2.4 GHz), TPS25947 input protection,\n\n    ADP7118 and LT3045 rails, 32 MHz TCXO, software antenna switch, RGB LED\n\n-   Board outline for the Framework Expansion Card (26 x 30 mm, 0.8 mm) with a first placement, not routed\n\n-   Complete 6-layer routing: radio, antenna lines, USB, supplies and STM32. DRC: 0 open connections, 0 clearance errors\n\n-   Ten test pads (TP1 to TP10, 0.8 mm) on the bottom side\n\n-   Silkscreen: name and serial number panels, antenna connector and test pad labels, pin 1 marks. No ink in the antenna\n\n    clearance area\n\n___________________________________\n\nChanged\n\n-   Board stack-up from 4 to 6 layers (0.8 mm)\n\n-   Radio shield: Laird BMI-S-202 frame, between the two screws\n\n-   Side-view RGB LED, footprints of the radio parts as in the Semtech reference\n\n-   On-board 2.4 GHz antenna (ANT2): matching parts L116 and C141 now 0.4 mm from the antenna pad (4.6 mm before), as in\n\n    the Walsin datasheet. Ground vias around the antenna line moved\n\n___________________________________\n\nFixed\n\n___________________________________\n\nRemoved")
+			(name "RELEASE_BODY_UNRELEASED") "___________________________________\n\nAdded\n\n-   Project started from the kicad-kibot skill (KDT template, KiCad 10)\n\n-   Complete schematic (137 parts): STM32U585 + LR2021 radio (868 MHz and 2.4 GHz), TPS25947 input protection,\n\n    ADP7118 and LT3045 rails, 32 MHz TCXO, software antenna switch, RGB LED\n\n-   Board outline for the Framework Expansion Card (26 x 30 mm, 0.8 mm) with a first placement, not routed\n\n-   Complete 6-layer routing: radio, antenna lines, USB, supplies and STM32. DRC: 0 open connections, 0 clearance errors\n\n-   Ten test pads (TP1 to TP10, 0.8 mm) on the bottom side\n\n-   Silkscreen: name and serial number panels, antenna connector and test pad labels, pin 1 marks. No ink in the antenna\n\n    clearance area\n\n-   Shield cover SH2 (Laird BMI-S-202-C-20) in the schematic and in the bill of materials\n\n-   CE and crossed-out bin logos on the bottom silkscreen, prepared for a later version. The card is not certified\n\n-   Eleven ground vias near J1, J3, J4 and D3\n\n___________________________________\n\nChanged\n\n-   Board stack-up from 4 to 6 layers (0.8 mm)\n\n-   Radio shield: Laird BMI-S-202 frame, between the two screws\n\n-   Side-view RGB LED, footprints of the radio parts as in the Semtech reference\n\n-   On-board 2.4 GHz antenna (ANT2): matching parts L116 and C141 now 0.4 mm from the antenna pad (4.6 mm before), as in\n\n    the Walsin datasheet. Ground vias around the antenna line moved\n\n-   C22 (VBUS at the USB-C plug): 50 V part, 16 V before\n\n-   R112 (868 MHz line): 5.6 ohm, 0402, 100 mW. Before: 5.62 ohm, 0201, 50 mW\n\n-   Shield frame SH1 is now a fitted part\n\n___________________________________\n\nFixed\n\n-   Solder paste added on the pads of ANT2, J3 and J4: it was missing\n\n___________________________________\n\nRemoved")
 		(textvar
-			(name "RELEASE_DATE") "30-Dec-2026")
+			(name "RELEASE_DATE") "31-Dec-2026")
 		(textvar
-			(name "RELEASE_DATE_NUM") "2026-12-30")
+			(name "RELEASE_DATE_NUM") "2026-12-31")
 		(textvar
 			(name "RELEASE_TITLE_UNRELEASED") "Version Unreleased")
 		(textvar
@@ -6824,25 +6824,25 @@
 		)
 		(comp
 			(ref "R112")
-			(value "5.62R")
-			(footprint "FieldLink-Card_rev-A:R_0201_Semtech")
-			(description "5.62 ohm 1 % 0201, 868 MHz 1 dB attenuator (series): PA protection, no antenna on J3")
+			(value "5.6R")
+			(footprint "FieldLink-Card_rev-A:R_0402_RF_Pad0.50x0.50mm")
+			(description "5.6 ohm 5 % 0402 0.1 W, 868 MHz 1 dB attenuator (series): PA protection, no antenna on J3 (57 mW calculated with J3 in short circuit)")
 			(fields
 				(field
-					(name "Manufacturer_Name") "UNI-ROYAL")
+					(name "Manufacturer_Name") "Panasonic")
 				(field
-					(name "Manufacturer_Part_Number") "0201WMF562KTEE")
+					(name "Manufacturer_Part_Number") "ERJ2GEJ5R6X")
 				(field
-					(name "Supplier Part Number") "C423477")
+					(name "Supplier Part Number") "C412903")
 				(field
 					(name "KiLib_Generator") "SMD_2terminal_chip_molded")
 				(field
-					(name "Footprint") "FieldLink-Card_rev-A:R_0201_Semtech")
+					(name "Footprint") "FieldLink-Card_rev-A:R_0402_RF_Pad0.50x0.50mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "5.62 ohm 1 % 0201, 868 MHz 1 dB attenuator (series): PA protection, no antenna on J3")
+					(name "Description") "5.6 ohm 5 % 0402 0.1 W, 868 MHz 1 dB attenuator (series): PA protection, no antenna on J3 (57 mW calculated with J3 in short circuit)")
 			)
 			(libsource
 				(lib "FieldLink-Card_rev-A")
@@ -6851,15 +6851,15 @@
 			)
 			(property
 				(name "Manufacturer_Name")
-				(value "UNI-ROYAL")
+				(value "Panasonic")
 			)
 			(property
 				(name "Manufacturer_Part_Number")
-				(value "0201WMF562KTEE")
+				(value "ERJ2GEJ5R6X")
 			)
 			(property
 				(name "Supplier Part Number")
-				(value "C423477")
+				(value "C412903")
 			)
 			(property
 				(name "KiLib_Generator")
@@ -7298,7 +7298,7 @@
 			(value "BMI-S-202-F-20-R")
 			(footprint "FieldLink-Card_rev-A:Laird_BMI-S-202-F-20-R_16.5x16.5mm")
 			(datasheet "https://www.laird.com/sites/default/files/2024-04/BMI-S-202-R-20-Sales.pdf")
-			(description "Shielding cabinet frame 16.5 x 16.5 x 2.0 mm, Laird BMI-S-202-F-20-R, with cover BMI-S-202-C-20 (16.9 x 16.9 mm, 2.15 mm high assembled). Over U2 and its matching, GND. Soldered by hand")
+			(description "Shielding cabinet frame 16.5 x 16.5 x 2.0 mm, Laird BMI-S-202-F-20-R, with cover SH2 (2.15 mm high assembled). Over U2 and its matching, GND. Soldered by hand")
 			(fields
 				(field
 					(name "Manufacturer_Name") "Laird Technologies")
@@ -7312,7 +7312,7 @@
 				(field
 					(name "Datasheet") "https://www.laird.com/sites/default/files/2024-04/BMI-S-202-R-20-Sales.pdf")
 				(field
-					(name "Description") "Shielding cabinet frame 16.5 x 16.5 x 2.0 mm, Laird BMI-S-202-F-20-R, with cover BMI-S-202-C-20 (16.9 x 16.9 mm, 2.15 mm high assembled). Over U2 and its matching, GND. Soldered by hand")
+					(name "Description") "Shielding cabinet frame 16.5 x 16.5 x 2.0 mm, Laird BMI-S-202-F-20-R, with cover SH2 (2.15 mm high assembled). Over U2 and its matching, GND. Soldered by hand")
 			)
 			(libsource
 				(lib "FieldLink-Card_rev-A")
@@ -7340,13 +7340,7 @@
 				(value "LR2021 - Radio.kicad_sch")
 			)
 			(property
-				(name "exclude_from_bom")
-			)
-			(property
 				(name "exclude_from_pos_files")
-			)
-			(property
-				(name "dnp")
 			)
 			(property
 				(name "ki_keywords")
@@ -10566,16 +10560,16 @@
 		)
 		(comp
 			(ref "C22")
-			(value "100nF")
+			(value "100nF 50V")
 			(footprint "FieldLink-Card_rev-A:C_0402_1005Metric")
-			(description "100 nF 16 V X7R 0402, VBUS at J1: high-frequency return of the USB-C plug")
+			(description "100 nF 50 V X7R 0402, VBUS at J1: high-frequency return of the USB-C plug (hot plug: 8.4 V calculated)")
 			(fields
 				(field
 					(name "Manufacturer_Name") "Murata")
 				(field
-					(name "Manufacturer_Part_Number") "GRM155R71C104KA88D")
+					(name "Manufacturer_Part_Number") "GRM155R71H104KE14D")
 				(field
-					(name "Supplier Part Number") "C71629")
+					(name "Supplier Part Number") "C77020")
 				(field
 					(name "KiLib_Generator") "SMD_2terminal_chip_molded")
 				(field
@@ -10584,7 +10578,7 @@
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "100 nF 16 V X7R 0402, VBUS at J1: high-frequency return of the USB-C plug")
+					(name "Description") "100 nF 50 V X7R 0402, VBUS at J1: high-frequency return of the USB-C plug (hot plug: 8.4 V calculated)")
 			)
 			(libsource
 				(lib "FieldLink-Card_rev-A")
@@ -10597,11 +10591,11 @@
 			)
 			(property
 				(name "Manufacturer_Part_Number")
-				(value "GRM155R71C104KA88D")
+				(value "GRM155R71H104KE14D")
 			)
 			(property
 				(name "Supplier Part Number")
-				(value "C71629")
+				(value "C77020")
 			)
 			(property
 				(name "KiLib_Generator")
@@ -12303,6 +12297,25 @@
 					(name "1")
 					(type "input")
 				)
+			)
+		)
+		(libpart
+			(lib "FieldLink-Card_rev-A")
+			(part "RF_Shield_Cover")
+			(description "Snap-on cover for a board shield, no pin")
+			(fields
+				(field
+					(name "Reference") "H")
+				(field
+					(name "Value") "RF shield cover")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Snap-on cover for a board shield, no pin")
 			)
 		)
 		(libpart
